@@ -351,6 +351,99 @@ footer strong{color:var(--cyan)}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+/* Smart Medical Assistant */
+.medical-form{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+
+.medical-form h4{
+  color:var(--cyan);
+  font-size:16px;
+  margin:0;
+}
+
+.medical-form p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.symptom-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+  margin:8px 0 12px;
+}
+
+.symptom-option{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.symptom-option:hover{
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.symptom-option:has(input:checked){
+  border-color:var(--purple);
+  background:rgba(167,139,250,.13);
+}
+
+.symptom-option input{
+  accent-color:var(--purple);
+  width:16px;
+  height:16px;
+}
+
+.medical-form label:not(.symptom-option){
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+}
+
+.medical-form input[type="number"],
+.medical-form select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  color-scheme:dark;
+  outline:none;
+  font:inherit;
+}
+
+.medical-form input:focus,
+.medical-form select:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(167,139,250,.15);
+}
+
+.medical-disclaimer{
+  margin-top:14px;
+  padding:12px;
+  border-left:3px solid var(--cyan);
+  background:var(--surface);
+  color:var(--muted);
+  font-size:12px;
+  border-radius:6px;
+}
 </style>
 </head>
 
@@ -743,25 +836,51 @@ footer strong{color:var(--cyan)}
     assess possible common health conditions and recommend next steps.
   </p>
 
-  <div class="lab-controls">
-    <label for="medicalSymptoms">What symptoms are you experiencing?</label>
-    <textarea id="medicalSymptoms" rows="4"
-      placeholder="Example: Headache, fever, cough, sore throat..."></textarea>
+  
+<div class="medical-form">
 
-    <label for="symptomDays">How many days have you had these symptoms?</label>
-    <input type="number" id="symptomDays" min="0" max="365"
-      placeholder="Enter number of days">
+  <h4>Select Your Symptoms</h4>
+  <p>Select all symptoms you are experiencing.</p>
 
-    <label for="symptomSeverity">How severe are your symptoms?</label>
-    <select id="symptomSeverity">
-      <option value="">Select severity</option>
-      <option value="mild">Mild</option>
-      <option value="moderate">Moderate</option>
-      <option value="severe">Severe</option>
-    </select>
+  <div id="medicalSymptoms" class="symptom-grid">
 
-    <button onclick="assessSymptoms()">Assess Symptoms</button>
+    <label class="symptom-option"><input type="checkbox" value="fever"> Fever</label>
+    <label class="symptom-option"><input type="checkbox" value="headache"> Headache</label>
+    <label class="symptom-option"><input type="checkbox" value="cough"> Cough</label>
+    <label class="symptom-option"><input type="checkbox" value="sore throat"> Sore throat</label>
+    <label class="symptom-option"><input type="checkbox" value="runny nose"> Runny nose</label>
+    <label class="symptom-option"><input type="checkbox" value="sneezing"> Sneezing</label>
+    <label class="symptom-option"><input type="checkbox" value="body ache"> Body aches</label>
+    <label class="symptom-option"><input type="checkbox" value="chills"> Chills</label>
+    <label class="symptom-option"><input type="checkbox" value="vomiting"> Vomiting</label>
+    <label class="symptom-option"><input type="checkbox" value="nausea"> Nausea</label>
+    <label class="symptom-option"><input type="checkbox" value="diarrhea"> Diarrhea</label>
+    <label class="symptom-option"><input type="checkbox" value="stomach pain"> Stomach pain</label>
+    <label class="symptom-option"><input type="checkbox" value="itchy eyes"> Itchy eyes</label>
+    <label class="symptom-option"><input type="checkbox" value="chest pain"> Chest pain</label>
+    <label class="symptom-option"><input type="checkbox" value="difficulty breathing"> Difficulty breathing</label>
+    <label class="symptom-option"><input type="checkbox" value="fainting"> Fainting</label>
+    <label class="symptom-option"><input type="checkbox" value="confusion"> Confusion</label>
+    <label class="symptom-option"><input type="checkbox" value="severe bleeding"> Severe bleeding</label>
+
   </div>
+
+  <label for="symptomDays">How long have you experienced these symptoms?</label>
+  <input type="number" id="symptomDays" min="0" max="365"
+    placeholder="Enter duration in days">
+
+  <label for="symptomSeverity">How severe are your symptoms?</label>
+  <select id="symptomSeverity">
+    <option value="">Select severity</option>
+    <option value="mild">Mild — manageable</option>
+    <option value="moderate">Moderate — affecting daily activities</option>
+    <option value="severe">Severe — difficult to tolerate</option>
+  </select>
+
+  <button onclick="assessSymptoms()">Assess My Symptoms</button>
+
+</div>
+
 
   <div id="medicalResult" class="result" aria-live="polite">
     Your medical assessment will appear here.
@@ -1155,7 +1274,9 @@ function runInference(){
 }
 
 function assessSymptoms(){
-  const symptoms = document.getElementById("medicalSymptoms").value.toLowerCase();
+  const symptoms = Array.from(
+  document.querySelectorAll("#medicalSymptoms input:checked")
+).map(input => input.value).join(" ").toLowerCase();
   const days = Number(document.getElementById("symptomDays").value);
   const severity = document.getElementById("symptomSeverity").value;
   const result = document.getElementById("medicalResult");
