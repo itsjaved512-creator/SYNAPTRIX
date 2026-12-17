@@ -1343,16 +1343,47 @@ function assessSymptoms(){
     conditions.push("A respiratory condition may be possible");
   }
 
-  if(severity === "severe"){
-    result.innerHTML = `
-      <h3>Medical attention recommended</h3>
-      <p>You reported severe symptoms. Please seek prompt medical assessment today.</p>
-      <p>If symptoms become life-threatening, seek emergency care immediately.</p>
-      <p>This tool cannot safely identify the cause.</p>
-    `;
-    return;
-  }
+ let conditions = [];
 
+const has = (...items) => items.some(item => symptoms.includes(item));
+
+// Respiratory symptoms
+if(has("sore throat", "runny nose", "sneezing", "blocked nose") &&
+   has("cough", "fever", "body ache")){
+  conditions.push("Common cold or another respiratory infection may be possible");
+}else if(has("sore throat", "runny nose", "sneezing", "blocked nose")){
+  conditions.push("Common cold or mild upper respiratory infection may be possible");
+}
+
+// Allergy pattern
+if(has("itchy eyes", "sneezing", "runny nose")){
+  conditions.push("Possible allergic rhinitis (allergy)");
+}
+
+// Fever-related pattern
+if(has("fever") && has("body ache", "chills", "headache")){
+  conditions.push("A viral infection may be one possible explanation");
+}else if(has("fever")){
+  conditions.push("Fever can occur with several types of infections");
+}
+
+// Digestive symptoms
+if(has("vomiting", "nausea", "diarrhea", "stomach pain")){
+  conditions.push("A digestive problem or stomach infection may be possible");
+}
+
+// Individual symptoms
+if(has("headache") && !has("fever", "body ache", "chills")){
+  conditions.push("Headache, which can have several possible causes");
+}
+
+if(has("cough") && !has("sore throat", "runny nose", "fever")){
+  conditions.push("A cough-related respiratory condition may be possible");
+}
+
+if(has("stomach pain") && !has("vomiting", "nausea", "diarrhea")){
+  conditions.push("Digestive discomfort, which can have several causes");
+}
   let message = `
     <h3>Preliminary Symptom Assessment</h3>
     <p><strong>Possible explanations (not a diagnosis):</strong></p>
@@ -1361,7 +1392,11 @@ function assessSymptoms(){
   if(conditions.length){
     message += "<ul>" + [...new Set(conditions)].map(c => `<li>${c}</li>`).join("") + "</ul>";
   }else{
-    message += "<p>No reliable common-condition match was found. A healthcare professional can assess your symptoms.</p>";
+    message += `
+  <h3>Further Assessment Needed</h3>
+  <p>Your selected symptoms do not match the common patterns in this educational system.</p>
+  <p>Please consult a healthcare professional for an accurate assessment, especially if symptoms are worsening.</p>
+`;
   }
 
   if(days > 7){
@@ -1378,8 +1413,16 @@ function assessSymptoms(){
   }
 
   message += `
-    <p><strong>Reminder:</strong> Stay hydrated and rest where appropriate.
-    This educational tool cannot diagnose or prescribe treatment.</p>
+    <p><strong>Recommended next steps:</strong></p>
+<ul>
+  ${symptoms.includes("fever") ? "<li>Monitor your temperature and drink fluids.</li>" : ""}
+  ${symptoms.includes("vomiting") || symptoms.includes("diarrhea") ? "<li>Take small, frequent sips of fluids to help prevent dehydration.</li>" : ""}
+  ${symptoms.includes("cough") || symptoms.includes("sore throat") ? "<li>Rest and monitor your breathing and throat symptoms.</li>" : ""}
+  ${symptoms.includes("headache") ? "<li>Rest in a comfortable environment and monitor whether the headache worsens.</li>" : ""}
+  ${symptoms.includes("itchy eyes") || symptoms.includes("sneezing") ? "<li>Try to avoid possible allergy triggers.</li>" : ""}
+  <li>Seek medical advice if symptoms worsen or concern you.</li>
+</ul>
+<p><strong>Reminder:</strong> This educational tool cannot diagnose or prescribe treatment.</p>
   `;
 
   result.innerHTML = message;
