@@ -1,5 +1,5 @@
 
-<!DOCTYPE <html>a
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1166,93 +1166,77 @@ footer strong{color:var(--cyan)}
 
 </div>
 
+
 <section id="ml-playground">
   <div class="container reveal">
 
-    <p class="eyebrow">EXPERIMENT 05 — MACHINE LEARNING</p>
+    <div class="section-heading">
+      <p class="eyebrow">EXPERIMENT 05 — MACHINE LEARNING</p>
+      <h2>Machine Learning <span class="gradient">Playground.</span></h2>
+      <p>
+        Create a small training dataset, train a machine learning model,
+        and test its predictions using the 1-Nearest Neighbor algorithm.
+      </p>
+    </div>
 
-    <h2 class="section-title">
-      Teach a Machine<br>
-      <span class="gradient">to Learn.</span>
-    </h2>
+    <div class="lab">
+      <h3>01. Build Your Training Dataset</h3>
+      <p>Enter a numerical value and assign it a category.</p>
 
-    <p class="section-intro">
-      Explore supervised learning through a simple interactive classifier.
-      Train the model with examples, then test its predictions.
-    </p>
+      <div class="lab-controls">
+        <label for="mlInput">Training value (0–100)</label>
+        <input type="number" id="mlInput" min="0" max="100"
+          placeholder="Example: 25">
 
-    <div class="medical-form">
-      <h3>01 — Training Dataset</h3>
-      <p>Add examples to teach the model.</p>
+        <label for="mlLabel">Category</label>
+        <select id="mlLabel">
+          <option value="Low">Low</option>
+          <option value="High">High</option>
+        </select>
 
-      <label for="mlInput">Input value (0–100)</label>
-      <input type="number" id="mlInput" min="0" max="100" placeholder="Example: 25">
+        <button onclick="addMLExample()">Add Training Example</button>
+      </div>
 
-      <label for="mlLabel">Category</label>
-      <select id="mlLabel">
-        <option value="Low">Low</option>
-        <option value="High">High</option>
-      </select>
+      <p id="mlDataset" class="result">Training examples: 0</p>
+      <div id="mlExamples" class="result"></div>
+    </div>
 
-      <button onclick="addMLExample()">Add Training Example</button>
+    <div class="lab">
+      <h3>02. Train Your Model</h3>
+      <p>
+        The model learns from the examples you provide.
+        At least two training examples are required.
+      </p>
 
-      <p id="mlDataset">Training examples: 0</p>
-      <div id="mlExamples"></div>
+      <div class="lab-controls">
+        <button onclick="trainMLModel()">Train Machine Learning Model</button>
+      </div>
 
-      <button onclick="trainMLModel()">Train Model</button>
-
-      <div id="mlTrainingResult" class="result" aria-live="polite">
+      <div id="mlTrainingResult" class="result">
         Your model has not been trained yet.
       </div>
     </div>
 
-    <div class="medical-form">
-      <h3>02 — Test Your Model</h3>
+    <div class="lab">
+      <h3>03. Test Your Model</h3>
+      <p>Enter a new value and let the trained model predict its category.</p>
 
-      <label for="mlTestInput">Enter a new value (0–100)</label>
-      <input type="number" id="mlTestInput" min="0" max="100"
-        placeholder="Enter a value to predict">
+      <div class="lab-controls">
+        <label for="mlTestInput">Test value (0–100)</label>
+        <input type="number" id="mlTestInput" min="0" max="100"
+          placeholder="Example: 40">
 
-      <button onclick="predictML()">Predict Category</button>
+        <button onclick="predictML()">Predict Category</button>
+      </div>
 
-      <div id="mlPrediction" class="result" aria-live="polite">
+      <div id="mlPrediction" class="result">
         Your prediction will appear here.
       </div>
     </div>
 
-    <p class="medical-disclaimer">
-      Educational demonstration: this is a simple nearest-neighbor
-      classifier, not a production machine learning model.
-    </p>
-
   </div>
-  
-<div class="concept-guide">
-  <h4>🧠 Understand the AI Concepts</h4>
-
-  <p><strong>Machine Learning:</strong>
-  A branch of AI that enables systems to learn patterns from data.</p>
-
-  <p><strong>Dataset:</strong>
-  A collection of examples used to train or evaluate a model.</p>
-
-  <p><strong>Features:</strong>
-  Input values used by a machine learning model to make predictions.</p>
-
-  <p><strong>Labels:</strong>
-  The categories or target outputs associated with training examples.</p>
-
-  <p><strong>Training:</strong>
-  The process of using examples to prepare a model for prediction.</p>
-
-  <p><strong>1-Nearest Neighbor:</strong>
-  Predicts a category using the label of the closest training example.</p>
-
-  <p><strong>In SYNAPTRIX:</strong>
-  The playground uses 1-Nearest Neighbor to classify a new numerical value as Low or High based on the training examples.</p>
-</div>
-
 </section>
+
 
 <section id="neural-playground" class="container reveal">
 
@@ -1331,8 +1315,6 @@ footer strong{color:var(--cyan)}
   <p><strong>In SYNAPTRIX:</strong>
   The playground simulates one artificial neuron using two inputs, weights, bias and a selectable activation function.</p>
 </div>
-
-</section>
 
 </section>
 
