@@ -735,20 +735,44 @@ footer strong{color:var(--cyan)}
     <div id="gameResult" class="result" aria-live="polite">You play X. The computer plays O.</div>
   </div>
 
-  <div class="lab">
-    <h3>Experiment 04 — Rule-Based Inference</h3>
-    <p>
-      Test a simple rule-based system. It derives conclusions from facts
-      using forward chaining.
-    </p>
-    <div class="lab-controls">
-      <label><input type="checkbox" id="rain"> Rain is present</label>
-      <label><input type="checkbox" id="cold"> Temperature is cold</label>
-      <button onclick="runInference()">Run Inference</button>
-    </div>
-    <div id="inferenceResult" class="result" aria-live="polite">Select facts and run the inference engine.</div>
+  
+<div class="lab">
+  <h3>Experiment 04 — Smart Medical Assistant</h3>
+  <p>
+    Describe your symptoms and let the AI-based rule system
+    assess possible common health conditions and recommend next steps.
+  </p>
+
+  <div class="lab-controls">
+    <label for="medicalSymptoms">What symptoms are you experiencing?</label>
+    <textarea id="medicalSymptoms" rows="4"
+      placeholder="Example: Headache, fever, cough, sore throat..."></textarea>
+
+    <label for="symptomDays">How many days have you had these symptoms?</label>
+    <input type="number" id="symptomDays" min="0" max="365"
+      placeholder="Enter number of days">
+
+    <label for="symptomSeverity">How severe are your symptoms?</label>
+    <select id="symptomSeverity">
+      <option value="">Select severity</option>
+      <option value="mild">Mild</option>
+      <option value="moderate">Moderate</option>
+      <option value="severe">Severe</option>
+    </select>
+
+    <button onclick="assessSymptoms()">Assess Symptoms</button>
   </div>
+
+  <div id="medicalResult" class="result" aria-live="polite">
+    Your medical assessment will appear here.
+  </div>
+
+  <p class="medical-disclaimer">
+    Educational assessment only. This tool cannot diagnose diseases
+    or replace a qualified healthcare professional.
+  </p>
 </div>
+
 </section>
 
 <section id="evaluation" class="container reveal">
@@ -1128,6 +1152,116 @@ function runInference(){
     facts.size
     ? "Derived knowledge: "+Array.from(facts).join(", ")+"."
     : "No facts were provided. No conclusions can be derived.";
+}
+
+function assessSymptoms(){
+  const symptoms = document.getElementById("medicalSymptoms").value.toLowerCase();
+  const days = Number(document.getElementById("symptomDays").value);
+  const severity = document.getElementById("symptomSeverity").value;
+  const result = document.getElementById("medicalResult");
+
+  if(!symptoms.trim() || !Number.isFinite(days) || days < 0 ||
+     document.getElementById("symptomDays").value === "" || !severity){
+    result.textContent = "Please describe your symptoms, enter their duration, and select severity.";
+    return;
+  }
+
+  // Emergency warning signs: do not wait for the 7-day rule.
+  const emergencySymptoms = [
+    "chest pain", "difficulty breathing", "can't breathe",
+    "cannot breathe", "shortness of breath", "blue lips",
+    "fainting", "unconscious", "seizure", "stroke",
+    "face drooping", "weakness on one side",
+    "severe bleeding", "confusion", "sudden severe headache"
+  ];
+
+  const emergency = emergencySymptoms.some(s => symptoms.includes(s));
+
+  if(emergency){
+    result.innerHTML = `
+      <h3>URGENT MEDICAL WARNING</h3>
+      <p>Your description includes a potentially dangerous warning sign.</p>
+      <p><strong>Seek emergency medical care now.</strong>
+      Do not wait for symptoms to persist or for this tool to assess them further.</p>
+      <p>This system cannot determine the cause of these symptoms.</p>
+    `;
+    return;
+  }
+
+  let conditions = [];
+
+  if(symptoms.includes("sneeze") || symptoms.includes("runny nose") ||
+     symptoms.includes("blocked nose") || symptoms.includes("sore throat")){
+    conditions.push("Common cold or another respiratory infection");
+  }
+
+  if(symptoms.includes("itchy eyes") || symptoms.includes("sneezing") ||
+     symptoms.includes("allergy") || symptoms.includes("runny nose")){
+    conditions.push("Possible allergic rhinitis (allergy)");
+  }
+
+  if(symptoms.includes("fever") || symptoms.includes("body ache") ||
+     symptoms.includes("chills")){
+    conditions.push("A viral infection may be one possibility");
+  }
+
+  if(symptoms.includes("diarrhea") || symptoms.includes("loose motion") ||
+     symptoms.includes("vomiting") || symptoms.includes("nausea")){
+    conditions.push("Possible stomach or intestinal infection");
+  }
+
+  if(symptoms.includes("headache")){
+    conditions.push("Headache (which can have several causes)");
+  }
+
+  if(symptoms.includes("stomach pain") || symptoms.includes("abdominal pain")){
+    conditions.push("Digestive problem (several causes are possible)");
+  }
+
+  if(symptoms.includes("cough")){
+    conditions.push("A respiratory condition may be possible");
+  }
+
+  if(severity === "severe"){
+    result.innerHTML = `
+      <h3>Medical attention recommended</h3>
+      <p>You reported severe symptoms. Please seek prompt medical assessment today.</p>
+      <p>If symptoms become life-threatening, seek emergency care immediately.</p>
+      <p>This tool cannot safely identify the cause.</p>
+    `;
+    return;
+  }
+
+  let message = `
+    <h3>Preliminary Symptom Assessment</h3>
+    <p><strong>Possible explanations (not a diagnosis):</strong></p>
+  `;
+
+  if(conditions.length){
+    message += "<ul>" + [...new Set(conditions)].map(c => `<li>${c}</li>`).join("") + "</ul>";
+  }else{
+    message += "<p>No reliable common-condition match was found. A healthcare professional can assess your symptoms.</p>";
+  }
+
+  if(days > 7){
+    message += `
+      <h3>Medical Consultation Alert</h3>
+      <p>Your symptoms have lasted more than 7 days.
+      Please arrange a medical consultation.</p>
+    `;
+  }else{
+    message += `
+      <p>Monitor your symptoms. If they worsen, persist, or concern you,
+      contact a healthcare professional.</p>
+    `;
+  }
+
+  message += `
+    <p><strong>Reminder:</strong> Stay hydrated and rest where appropriate.
+    This educational tool cannot diagnose or prescribe treatment.</p>
+  `;
+
+  result.innerHTML = message;
 }
 
 /* CASPAM CHECKLIST */
