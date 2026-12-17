@@ -645,10 +645,13 @@ footer strong{color:var(--cyan)}
       breadth-first search (BFS) and depth-first search (DFS) on the same grid.
     </p>
     <div class="lab-controls">
-      <select id="searchType">
-        <option value="bfs">Breadth-First Search (BFS)</option>
-        <option value="dfs">Depth-First Search (DFS)</option>
-      </select>
+     <select id="searchType">
+  <option value="bfs">Breadth-First Search (BFS)</option>
+  <option value="dfs">Depth-First Search (DFS)</option>
+  <option value="ucs">Uniform Cost Search (UCS)</option>
+  <option value="greedy">Greedy Best-First Search</option>
+  <option value="astar">A* Search</option>
+</select>
       <button onclick="runSearch()">Run Search</button>
       <button onclick="resetSearch()">Reset Grid</button>
     </div>
@@ -810,50 +813,89 @@ function neighbors(n){
   return result;
 }
 
+
 function runSearch(){
-  const type=document.getElementById("searchType").value;
-  let frontier=[start];
-  let parent=new Map();
-  let seen=new Set([start]);
-  let order=[];
-  let found=false;
+  const type = document.getElementById("searchType").value;
+
+  let frontier = [{node:start, cost:0}];
+  let parent = new Map();
+  let costs = new Map([[start,0]]);
+  let seen = new Set();
+  let order = [];
+  let found = false;
+
+  // Manhattan distance heuristic
+  function heuristic(n){
+    const r = Math.floor(n/6), c = n%6;
+    const gr = Math.floor(goal/6), gc = goal%6;
+    return Math.abs(r-gr) + Math.abs(c-gc);
+  }
 
   while(frontier.length){
-    const current = type==="bfs" ? frontier.shift() : frontier.pop();
-    order.push(current);
+    let index = 0;
 
-    if(current===goal){
-      found=true;
+    if(type === "dfs"){
+      index = frontier.length - 1;
+    }
+    else if(type === "ucs" || type === "greedy" || type === "astar"){
+      frontier.sort((a,b)=>{
+        if(type === "ucs") return a.cost-b.cost;
+        if(type === "greedy") return heuristic(a.node)-heuristic(b.node);
+        return (a.cost+heuristic(a.node))-(b.cost+heuristic(b.node));
+      });
+    }
+
+    const current = frontier.splice(index,1)[0];
+    const node = current.node;
+
+    if(seen.has(node)) continue;
+    seen.add(node);
+    order.push(node);
+
+    if(node === goal){
+      found = true;
       break;
     }
 
-    neighbors(current).forEach(next=>{
-      if(!seen.has(next)){
-        seen.add(next);
-        parent.set(next,current);
-        frontier.push(next);
+    neighbors(node).forEach(next=>{
+      const newCost = current.cost + 1;
+
+      if(!costs.has(next) || newCost < costs.get(next)){
+        costs.set(next,newCost);
+        parent.set(next,node);
+        frontier.push({node:next,cost:newCost});
       }
     });
   }
 
-  visitedCells=order;
-  pathCells=[];
+  visitedCells = order;
+  pathCells = [];
 
   if(found){
-    let node=goal;
-    while(node!==undefined){
+    let node = goal;
+
+    while(node !== undefined){
       pathCells.unshift(node);
-      node=parent.get(node);
+      node = parent.get(node);
     }
   }
 
   renderGrid();
 
+  const names = {
+    bfs:"Breadth-First Search",
+    dfs:"Depth-First Search",
+    ucs:"Uniform Cost Search",
+    greedy:"Greedy Best-First Search",
+    astar:"A* Search"
+  };
+
   document.getElementById("searchResult").textContent =
     found
-    ? `${type.toUpperCase()} found a path. Explored ${order.length} cells. Path length: ${pathCells.length-1} steps.`
-    : "No path was found.";
+    ? `${names[type]} found a path. Explored ${order.length} cells. Path length: ${pathCells.length-1} steps.`
+    : `${names[type]} could not find a path.`;
 }
+
 
 function resetSearch(){
   visitedCells=[];
