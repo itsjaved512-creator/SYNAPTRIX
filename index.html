@@ -932,10 +932,20 @@ try{
       <span><i class="pl-dot" style="background:#16a6a0"></i>Final path</span>
     </div>
 
-    <div class="pl-toolbar">
-      <button id="plRun">Run All Experiments</button>
-      <button id="plReset">Reset Environment</button>
-    </div>
+    
+<div class="pl-toolbar">
+  <select id="plAlgorithm" style="padding:12px 16px;border-radius:10px;background:#132c43;color:#eafaff;border:1px solid #67e8f9;font-weight:700;">
+    <option value="BFS">Breadth-First Search (BFS)</option>
+    <option value="DFS">Depth-First Search (DFS)</option>
+    <option value="UCS">Uniform Cost Search (UCS)</option>
+    <option value="A*">A* Search</option>
+  </select>
+
+  <button id="plRunSingle">Run Selected Algorithm</button>
+  <button id="plRun">Run All Experiments</button>
+  <button id="plReset">Reset Environment</button>
+</div>
+
     <div class="pl-status" id="plStatus">Ready to run experiments.</div>
   </div>
 
@@ -1172,7 +1182,33 @@ try{
     status.textContent =
       "Experiments complete. The grid displays the A* exploration and path.";
   }
+function runSingle() {
+  const selected = root.querySelector("#plAlgorithm").value;
+  const item = search(selected);
 
+  results.innerHTML = `
+    <tr>
+      <td><strong>${item.name}</strong></td>
+      <td>${item.explored}</td>
+      <td>${item.steps ?? "No path"}</td>
+      <td>${item.cost ?? "—"}</td>
+      <td>${item.time}</td>
+    </tr>
+  `;
+
+  draw(item.exploredNodes, item.path);
+
+  analysis.innerHTML =
+    `<strong>${item.name} experiment:</strong> ` +
+    `Explored ${item.explored} nodes, found a path of ` +
+    `${item.steps ?? "no"} steps, and recorded a total cost of ` +
+    `${item.cost ?? "—"}. Execution time: ${item.time} ms.`;
+
+  status.textContent = selected + " experiment completed.";
+}
+
+root.querySelector("#plRunSingle")
+  .addEventListener("click", runSingle);
   root.querySelector("#plRun").addEventListener("click",runExperiments);
 
   root.querySelector("#plReset").addEventListener("click",()=>{
