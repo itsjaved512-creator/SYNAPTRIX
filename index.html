@@ -811,5 +811,382 @@ try{
 }catch(e){}
 </script>
 
+<style>
+#performance-lab {
+  --pl-bg: #0c1424;
+  --pl-card: #111e32;
+  --pl-line: rgba(148,163,184,.18);
+  margin: 65px auto;
+  padding: 35px 22px;
+  max-width: 1150px;
+  color: #edf4ff;
+  font-family: inherit;
+}
+#performance-lab * { box-sizing: border-box; }
+#performance-lab .pl-heading { text-align:center; margin-bottom:28px; }
+#performance-lab .pl-heading small {
+  color:#67e8f9; letter-spacing:3px; font-weight:700;
+}
+#performance-lab .pl-heading h2 {
+  font-size:clamp(27px,4vw,42px); margin:12px 0;
+}
+#performance-lab .pl-heading p {
+  color:#aab9d0; max-width:720px; margin:auto; line-height:1.7;
+}
+#performance-lab .pl-panel {
+  background:var(--pl-bg); border:1px solid var(--pl-line);
+  border-radius:18px; padding:22px; margin-top:22px;
+}
+#performance-lab .pl-toolbar {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:12px; margin:20px 0;
+}
+#performance-lab button {
+  border:1px solid rgba(103,232,249,.4);
+  background:#132c43; color:#eafaff;
+  padding:12px 20px; border-radius:10px;
+  font-weight:700; cursor:pointer;
+}
+#performance-lab button:hover { background:#174b61; }
+#performance-lab .pl-grid {
+  display:grid; grid-template-columns:repeat(15,minmax(0,1fr));
+  gap:4px; max-width:650px; margin:20px auto;
+}
+#performance-lab .pl-cell {
+  aspect-ratio:1; border-radius:4px;
+  background:#26364d; display:grid; place-items:center;
+  font-size:clamp(8px,1.5vw,13px); font-weight:800;
+  color:#dbeafe;
+}
+#performance-lab .pl-wall { background:#070b14; }
+#performance-lab .pl-weight { background:#765b29; color:#fff1bd; }
+#performance-lab .pl-start { background:#087e68; color:white; }
+#performance-lab .pl-end { background:#a52b58; color:white; }
+#performance-lab .pl-explored { background:#285a82; }
+#performance-lab .pl-path { background:#16a6a0; color:white; }
+#performance-lab .pl-legend {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:15px; color:#b8c5d9; font-size:12px;
+}
+#performance-lab .pl-dot {
+  display:inline-block; width:10px; height:10px;
+  border-radius:3px; margin-right:5px;
+}
+#performance-lab .pl-results {
+  width:100%; border-collapse:collapse; margin-top:15px;
+  font-size:14px;
+}
+#performance-lab .pl-results th,
+#performance-lab .pl-results td {
+  padding:13px 9px; text-align:center;
+  border-bottom:1px solid var(--pl-line);
+}
+#performance-lab .pl-results th { color:#67e8f9; }
+#performance-lab .pl-results td { color:#dbeafe; }
+#performance-lab .pl-explanation {
+  color:#b8c5d9; line-height:1.7; margin-top:18px;
+}
+#performance-lab .pl-explanation strong { color:#67e8f9; }
+#performance-lab .pl-status {
+  text-align:center; color:#67e8f9; min-height:24px;
+  margin-top:12px; font-size:13px;
+}
+@media(max-width:600px) {
+  #performance-lab { padding:25px 10px; }
+  #performance-lab .pl-panel { padding:13px 8px; }
+  #performance-lab .pl-grid { gap:2px; }
+  #performance-lab .pl-results { font-size:11px; }
+  #performance-lab .pl-results th,
+  #performance-lab .pl-results td { padding:9px 3px; }
+}
+</style>
+
+<section id="performance-lab">
+  <div class="pl-heading">
+    <small>ADVANCED AI EXPERIMENT · 01</small>
+    <h2>Search Algorithm Performance Lab</h2>
+    <p>
+      Investigate how intelligent agents navigate a complex environment.
+      Compare four search strategies through exploration, path quality,
+      computational cost and execution time.
+    </p>
+  </div>
+
+  <div class="pl-panel">
+    <h3>Environment Simulator</h3>
+    <p class="pl-explanation">
+      <strong>Green:</strong> Start location.
+      <strong>Pink:</strong> Goal.
+      <strong>Dark:</strong> Obstacle.
+      <strong>Brown:</strong> Higher traversal cost.
+    </p>
+
+    <div class="pl-grid" id="plGrid"></div>
+
+    <div class="pl-legend">
+      <span><i class="pl-dot" style="background:#087e68"></i>Start</span>
+      <span><i class="pl-dot" style="background:#a52b58"></i>Goal</span>
+      <span><i class="pl-dot" style="background:#070b14"></i>Wall</span>
+      <span><i class="pl-dot" style="background:#765b29"></i>Weighted terrain</span>
+      <span><i class="pl-dot" style="background:#285a82"></i>Explored</span>
+      <span><i class="pl-dot" style="background:#16a6a0"></i>Final path</span>
+    </div>
+
+    <div class="pl-toolbar">
+      <button id="plRun">Run All Experiments</button>
+      <button id="plReset">Reset Environment</button>
+    </div>
+    <div class="pl-status" id="plStatus">Ready to run experiments.</div>
+  </div>
+
+  <div class="pl-panel">
+    <h3>Experimental Results</h3>
+    <div style="overflow-x:auto">
+      <table class="pl-results">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Nodes Explored</th>
+            <th>Path Steps</th>
+            <th>Total Cost</th>
+            <th>Time (ms)</th>
+          </tr>
+        </thead>
+        <tbody id="plResults">
+          <tr><td colspan="5">Run the experiments to see results.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pl-explanation" id="plAnalysis">
+      The experiment will compare uninformed and informed search methods.
+    </p>
+  </div>
+
+  <div class="pl-panel">
+    <h3>AI Concepts Demonstrated</h3>
+    <div class="pl-explanation">
+      <p><strong>1. Breadth-First Search:</strong> Explores nodes level by level and finds a minimum-step path when all moves have equal cost.</p>
+      <p><strong>2. Depth-First Search:</strong> Explores one branch deeply before backtracking. It does not guarantee the shortest path.</p>
+      <p><strong>3. Uniform Cost Search:</strong> Expands the lowest accumulated-cost node and finds a least-cost path with non-negative costs.</p>
+      <p><strong>4. A* Search:</strong> Combines actual path cost with a heuristic estimate to guide the search toward the goal.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById("performance-lab");
+  if (!root) return;
+
+  const map = [
+    "S..#..2........",
+    "...#..##..3....",
+    "......#........",
+    ".##...#..##....",
+    "...#..2........",
+    "...#..###......",
+    "......#........",
+    "..##.....3.....",
+    "..............E"
+  ];
+
+  const rows = map.length;
+  const cols = map[0].length;
+  const start = 0;
+  const goal = rows * cols - 1;
+  const grid = root.querySelector("#plGrid");
+  const results = root.querySelector("#plResults");
+  const status = root.querySelector("#plStatus");
+  const analysis = root.querySelector("#plAnalysis");
+
+  const neighbors = id => {
+    const r = Math.floor(id / cols);
+    const c = id % cols;
+    return [
+      [r-1,c],[r,c+1],[r+1,c],[r,c-1]
+    ]
+    .filter(([y,x]) => y>=0 && y<rows && x>=0 && x<cols)
+    .map(([y,x]) => y*cols+x)
+    .filter(n => map[Math.floor(n/cols)][n%cols] !== "#");
+  };
+
+  const cost = id => {
+    const value = map[Math.floor(id/cols)][id%cols];
+    return value >= "1" && value <= "9" ? Number(value) : 1;
+  };
+
+  function draw(explored = [], path = []) {
+    grid.innerHTML = "";
+    const exploredSet = new Set(explored);
+    const pathSet = new Set(path);
+
+    for (let id=0; id<rows*cols; id++) {
+      const r = Math.floor(id/cols);
+      const c = id%cols;
+      const value = map[r][c];
+      const cell = document.createElement("div");
+      cell.className = "pl-cell";
+
+      if (value === "#") cell.classList.add("pl-wall");
+      else if (id === start) {
+        cell.classList.add("pl-start");
+        cell.textContent = "S";
+      } else if (id === goal) {
+        cell.classList.add("pl-end");
+        cell.textContent = "G";
+      } else if (pathSet.has(id)) {
+        cell.classList.add("pl-path");
+      } else if (exploredSet.has(id)) {
+        cell.classList.add("pl-explored");
+      } else if (value >= "1" && value <= "9") {
+        cell.classList.add("pl-weight");
+        cell.textContent = value;
+      }
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function reconstruct(parent, target) {
+    if (target !== start && parent[target] === -1) return [];
+    const path = [];
+    let current = target;
+    while (current !== -1) {
+      path.unshift(current);
+      if (current === start) break;
+      current = parent[current];
+    }
+    return path[0] === start ? path : [];
+  }
+
+  function search(type) {
+    const began = performance.now();
+    const parent = Array(rows*cols).fill(-1);
+    const distance = Array(rows*cols).fill(Infinity);
+    const explored = [];
+    const visited = new Set();
+    distance[start] = 0;
+    let found = false;
+
+    if (type === "BFS" || type === "DFS") {
+      const list = [start];
+      visited.add(start);
+
+      while (list.length) {
+        const current = type === "BFS" ? list.shift() : list.pop();
+        explored.push(current);
+
+        if (current === goal) {
+          found = true;
+          break;
+        }
+
+        let next = neighbors(current);
+        if (type === "DFS") next = next.reverse();
+
+        for (const n of next) {
+          if (visited.has(n)) continue;
+          visited.add(n);
+          parent[n] = current;
+          distance[n] = distance[current] + cost(n);
+          list.push(n);
+        }
+      }
+    } else {
+      const heuristic = id =>
+        Math.abs(Math.floor(id/cols)-Math.floor(goal/cols)) +
+        Math.abs(id%cols-goal%cols);
+
+      const open = [{id:start, priority:type==="A*" ? heuristic(start) : 0}];
+
+      while (open.length) {
+        open.sort((a,b) => a.priority-b.priority);
+        const current = open.shift().id;
+        if (visited.has(current)) continue;
+        visited.add(current);
+        explored.push(current);
+
+        if (current === goal) {
+          found = true;
+          break;
+        }
+
+        for (const n of neighbors(current)) {
+          const newCost = distance[current] + cost(n);
+          if (newCost < distance[n]) {
+            distance[n] = newCost;
+            parent[n] = current;
+            const priority = newCost +
+              (type==="A*" ? heuristic(n) : 0);
+            open.push({id:n, priority});
+          }
+        }
+      }
+    }
+
+    const ended = performance.now();
+    const path = found ? reconstruct(parent,goal) : [];
+    const totalCost = path.length
+      ? path.slice(1).reduce((sum,id)=>sum+cost(id),0)
+      : null;
+
+    return {
+      name:type,
+      explored:explored.length,
+      path,
+      steps:path.length ? path.length-1 : null,
+      cost:totalCost,
+      time:(ended-began).toFixed(3),
+      exploredNodes:explored
+    };
+  }
+
+  function runExperiments() {
+    status.textContent = "Running four search experiments...";
+    const names = ["BFS","DFS","UCS","A*"];
+    const data = names.map(search);
+
+    results.innerHTML = data.map(item => `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td>${item.explored}</td>
+        <td>${item.steps ?? "No path"}</td>
+        <td>${item.cost ?? "—"}</td>
+        <td>${item.time}</td>
+      </tr>
+    `).join("");
+
+    const successful = data.filter(x=>x.path.length);
+    const best = successful.reduce((a,b)=>b.cost<a.cost?b:a);
+
+    analysis.innerHTML =
+      `<strong>Experiment interpretation:</strong> ` +
+      `${best.name} produced the lowest traversal cost (${best.cost}) ` +
+      `in this environment. BFS prioritizes minimum steps, while UCS ` +
+      `and A* account for terrain costs. DFS explores a depth-first route ` +
+      `and is not guaranteed to be optimal. Execution times are measured ` +
+      `in the browser and can vary between runs.`;
+
+    const selected = data.find(x=>x.name==="A*") || data[0];
+    draw(selected.exploredNodes, selected.path);
+    status.textContent =
+      "Experiments complete. The grid displays the A* exploration and path.";
+  }
+
+  root.querySelector("#plRun").addEventListener("click",runExperiments);
+
+  root.querySelector("#plReset").addEventListener("click",()=>{
+    draw();
+    results.innerHTML =
+      '<tr><td colspan="5">Run the experiments to see results.</td></tr>';
+    analysis.textContent =
+      "The experiment will compare uninformed and informed search methods.";
+    status.textContent = "Environment reset. Ready for a new experiment.";
+  });
+
+  draw();
+})();
+</script>
+
 </body>
 </html>
