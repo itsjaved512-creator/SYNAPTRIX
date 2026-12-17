@@ -82,8 +82,24 @@ nav{
 h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2}
 h1{font-size:clamp(44px,6vw,76px);letter-spacing:-3px}
 .gradient{
-  background:var(--gradient);
-  -webkit-background-clip:text;color:transparent;
+  background:linear-gradient(
+    120deg,
+    #a78bfa,
+    #60a5fa,
+    #67e8f9,
+    #a78bfa
+  );
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:gradientFlow 6s ease infinite;
+}
+
+@keyframes gradientFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
 }
 .hero-description{
   max-width:600px;color:var(--muted);
