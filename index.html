@@ -197,6 +197,75 @@ h1{font-size:clamp(44px,6vw,76px);letter-spacing:-3px}
 .module h3{font-size:16px;margin:8px 0}
 .module p{font-size:12px;color:var(--muted)}
 
+.module{
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.module:hover{
+  border-color:var(--purple);
+  transform:translateY(-3px);
+}
+
+.module summary{
+  list-style:none;
+  cursor:pointer;
+}
+
+.module summary::-webkit-details-marker{
+  display:none;
+}
+
+.module summary::after{
+  content:"+";
+  display:inline-block;
+  color:var(--purple);
+  font-size:22px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.module[open] summary::after{
+  content:"−";
+}
+
+.lesson-content{
+  border-top:1px solid var(--border);
+  margin-top:16px;
+  padding-top:14px;
+}
+
+.lesson-content h4{
+  color:var(--purple);
+  font-size:14px;
+  margin:16px 0 8px;
+}
+
+.lesson-content ul{
+  padding-left:20px;
+  margin:8px 0;
+}
+
+.lesson-content li,
+.lesson-content p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.lesson-content details{
+  background:var(--surface);
+  padding:10px;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+.lesson-content details summary{
+  color:var(--purple);
+  font-size:13px;
+  font-weight:700;
+}
+
 .rubric{
   width:100%;border-collapse:collapse;
   font-size:13px;margin-top:20px;
@@ -327,17 +396,238 @@ footer strong{color:var(--cyan)}
     <p>Core learning areas supported by examples and interactive demonstrations.</p>
   </div>
 
-  <div class="module-grid">
-    <article class="module"><span>MODULE 01</span><h3>Introduction to AI</h3><p>AI foundations, intelligent agents, applications and knowledge-based systems.</p></article>
-    <article class="module"><span>MODULE 02</span><h3>Knowledge Representation</h3><p>Facts, rules, logic, relationships and symbolic representations.</p></article>
-    <article class="module"><span>MODULE 03</span><h3>Uninformed Search</h3><p>Breadth-first search, depth-first search and uniform-cost search.</p></article>
-    <article class="module"><span>MODULE 04</span><h3>Informed Search</h3><p>Heuristics, greedy best-first search and A* search.</p></article>
-    <article class="module"><span>MODULE 05</span><h3>Optimization</h3><p>Hill climbing, local search and simulated annealing.</p></article>
-    <article class="module"><span>MODULE 06</span><h3>Game Playing</h3><p>Adversarial search, minimax and alpha-beta pruning.</p></article>
-    <article class="module"><span>MODULE 07</span><h3>Probabilistic Reasoning</h3><p>Bayesian inference, uncertainty and belief updating.</p></article>
-    <article class="module"><span>MODULE 08</span><h3>Machine Learning</h3><p>Learning from examples, model evaluation and prediction concepts.</p></article>
-    <article class="module"><span>MODULE 09</span><h3>Intelligent Applications</h3><p>Real-world AI systems, responsible AI and practical applications.</p></article>
-  </div>
+ 
+<div class="module-grid">
+
+  <details class="module">
+    <summary>
+      <span>MODULE 01</span>
+      <h3>Introduction to AI</h3>
+      <p>Understand artificial intelligence, intelligent agents and real-world applications.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>What is Artificial Intelligence?</li>
+        <li>History, goals and foundations of AI.</li>
+        <li>Types of AI: narrow AI and general AI.</li>
+        <li>Intelligent agents and their environments.</li>
+        <li>PEAS: Performance, Environment, Actuators and Sensors.</li>
+        <li>Rational agents and decision-making.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A self-driving car observes roads through sensors, decides how to move and uses actuators to control steering and speed.</p>
+      <h4>Knowledge check</h4>
+      <p>What are the four components of PEAS?</p>
+      <details><summary>Show answer</summary><p>Performance measure, Environment, Actuators and Sensors.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 02</span>
+      <h3>Knowledge Representation</h3>
+      <p>Learn how AI systems store facts, relationships and logical knowledge.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Knowledge representation and its importance.</li>
+        <li>Facts, rules and relationships.</li>
+        <li>Propositional logic and logical operators.</li>
+        <li>First-order logic and predicates.</li>
+        <li>Semantic networks and knowledge graphs.</li>
+        <li>Knowledge-based systems.</li>
+        <li>Inference engines and rule-based reasoning.</li>
+        <li>Forward chaining and backward chaining.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>Rule: If a person has a fever and cough, the system may recommend checking for a respiratory infection. This is a simplified rule-based example, not a medical diagnosis.</p>
+      <h4>Knowledge check</h4>
+      <p>What is the difference between a fact and a rule?</p>
+      <details><summary>Show answer</summary><p>A fact represents stored information; a rule describes a condition and a conclusion.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 03</span>
+      <h3>Uninformed Search</h3>
+      <p>Explore search strategies that find solutions without heuristic guidance.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Problem formulation and state spaces.</li>
+        <li>Initial state, goal state and actions.</li>
+        <li>Search trees and search strategies.</li>
+        <li>Breadth-First Search (BFS).</li>
+        <li>Depth-First Search (DFS).</li>
+        <li>Uniform-Cost Search (UCS).</li>
+        <li>Completeness, optimality, time and space complexity.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>BFS explores nearby locations first, while DFS follows one path deeply before backtracking.</p>
+      <h4>Knowledge check</h4>
+      <p>Which search algorithm explores nodes level by level?</p>
+      <details><summary>Show answer</summary><p>Breadth-First Search (BFS).</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 04</span>
+      <h3>Informed Search</h3>
+      <p>Use heuristic knowledge to guide search toward promising solutions.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Heuristic functions.</li>
+        <li>Greedy Best-First Search.</li>
+        <li>A* Search algorithm.</li>
+        <li>Path cost and estimated remaining cost.</li>
+        <li>Evaluation function: f(n) = g(n) + h(n).</li>
+        <li>Admissible and consistent heuristics.</li>
+        <li>Comparing informed and uninformed search.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A navigation system can use estimated distance to the destination to guide its route search.</p>
+      <h4>Knowledge check</h4>
+      <p>What does h(n) represent in A*?</p>
+      <details><summary>Show answer</summary><p>It estimates the remaining cost from the current node to the goal.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 05</span>
+      <h3>Optimization</h3>
+      <p>Understand how AI searches for better solutions in complex problem spaces.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Optimization problems and objective functions.</li>
+        <li>Local search and state-space landscapes.</li>
+        <li>Hill Climbing algorithm.</li>
+        <li>Local maxima, plateaus and ridges.</li>
+        <li>Random-restart hill climbing.</li>
+        <li>Simulated Annealing.</li>
+        <li>Exploration versus exploitation.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A timetable system can search for a schedule that minimizes clashes between classes.</p>
+      <h4>Knowledge check</h4>
+      <p>What problem can cause basic hill climbing to stop before finding the best solution?</p>
+      <details><summary>Show answer</summary><p>It can get stuck at a local maximum, plateau or ridge.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 06</span>
+      <h3>Game Playing</h3>
+      <p>Study adversarial search and decision-making in competitive environments.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Game trees and game states.</li>
+        <li>Two-player adversarial search.</li>
+        <li>MAX and MIN players.</li>
+        <li>Minimax algorithm.</li>
+        <li>Utility and evaluation functions.</li>
+        <li>Alpha-Beta Pruning.</li>
+        <li>Reducing unnecessary search.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>In Tic-Tac-Toe, an AI can examine possible moves and choose one that maximizes its chance of winning while considering the opponent's response.</p>
+      <h4>Knowledge check</h4>
+      <p>Why is alpha-beta pruning useful?</p>
+      <details><summary>Show answer</summary><p>It eliminates branches that cannot affect the final minimax decision, reducing search work.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 07</span>
+      <h3>Probabilistic Reasoning</h3>
+      <p>Learn how intelligent systems reason when information is uncertain.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Probability fundamentals and uncertainty.</li>
+        <li>Prior and posterior probabilities.</li>
+        <li>Conditional probability.</li>
+        <li>Bayes' Theorem.</li>
+        <li>Bayesian inference and belief updating.</li>
+        <li>Introduction to Bayesian networks.</li>
+        <li>Decision-making under uncertainty.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>An email filter updates the probability that a message is spam after examining suspicious words and other evidence.</p>
+      <h4>Knowledge check</h4>
+      <p>What does Bayes' Theorem help us calculate?</p>
+      <details><summary>Show answer</summary><p>The probability of a hypothesis given observed evidence.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 08</span>
+      <h3>Machine Learning</h3>
+      <p>Discover how systems learn patterns from data and make predictions.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Introduction to Machine Learning.</li>
+        <li>Supervised learning and labelled data.</li>
+        <li>Unsupervised learning and clustering.</li>
+        <li>Classification and regression.</li>
+        <li>Training, validation and testing datasets.</li>
+        <li>Overfitting and underfitting.</li>
+        <li>Model evaluation and accuracy.</li>
+        <li>Introduction to neural networks.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A model learns from labelled images of cats and dogs and predicts the class of a new image.</p>
+      <h4>Knowledge check</h4>
+      <p>What is the main difference between supervised and unsupervised learning?</p>
+      <details><summary>Show answer</summary><p>Supervised learning uses labelled examples; unsupervised learning finds patterns in data without provided labels.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 09</span>
+      <h3>Intelligent Applications</h3>
+      <p>Connect AI concepts with practical systems and responsible development.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Natural Language Processing (NLP).</li>
+        <li>Computer vision and image recognition.</li>
+        <li>Robotics and autonomous systems.</li>
+        <li>Recommendation systems.</li>
+        <li>AI applications in healthcare, education and industry.</li>
+        <li>Responsible AI and ethical considerations.</li>
+        <li>Bias, privacy, transparency and explainability.</li>
+        <li>Building and evaluating practical AI solutions.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A computer vision system identifies objects in an image, while an NLP system interprets human language.</p>
+      <h4>Knowledge check</h4>
+      <p>Why is explainability important in AI?</p>
+      <details><summary>Show answer</summary><p>It helps people understand how an AI system reaches its decisions and evaluate whether those decisions are appropriate.</p></details>
+    </div>
+  </details>
+
+</div>
+
 </section>
 
 <section id="laboratory" class="lab-section">
