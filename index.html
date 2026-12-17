@@ -1309,40 +1309,6 @@ function assessSymptoms(){
     return;
   }
 
-  let conditions = [];
-
-  if(symptoms.includes("sneeze") || symptoms.includes("runny nose") ||
-     symptoms.includes("blocked nose") || symptoms.includes("sore throat")){
-    conditions.push("Common cold or another respiratory infection");
-  }
-
-  if(symptoms.includes("itchy eyes") || symptoms.includes("sneezing") ||
-     symptoms.includes("allergy") || symptoms.includes("runny nose")){
-    conditions.push("Possible allergic rhinitis (allergy)");
-  }
-
-  if(symptoms.includes("fever") || symptoms.includes("body ache") ||
-     symptoms.includes("chills")){
-    conditions.push("A viral infection may be one possibility");
-  }
-
-  if(symptoms.includes("diarrhea") || symptoms.includes("loose motion") ||
-     symptoms.includes("vomiting") || symptoms.includes("nausea")){
-    conditions.push("Possible stomach or intestinal infection");
-  }
-
-  if(symptoms.includes("headache")){
-    conditions.push("Headache (which can have several causes)");
-  }
-
-  if(symptoms.includes("stomach pain") || symptoms.includes("abdominal pain")){
-    conditions.push("Digestive problem (several causes are possible)");
-  }
-
-  if(symptoms.includes("cough")){
-    conditions.push("A respiratory condition may be possible");
-  }
-
  let conditions = [];
 
 const has = (...items) => items.some(item => symptoms.includes(item));
