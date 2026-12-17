@@ -574,6 +574,52 @@ footer strong{color:var(--cyan)}
   color: var(--cyan);
 }
 
+/* AI CONCEPT EXPLANATION CARDS */
+
+.concept-guide {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.8;
+  animation: conceptReveal 0.7s ease both;
+}
+
+.concept-guide h4 {
+  color: var(--cyan);
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.concept-guide p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.concept-guide strong {
+  color: var(--text);
+}
+
+.concept-guide p:hover {
+  color: var(--text);
+  transform: translateX(5px);
+  transition: 0.25s ease;
+}
+
+@keyframes conceptReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 </style>
 </head>
 
@@ -916,6 +962,30 @@ footer strong{color:var(--cyan)}
     <div id="searchGrid" class="grid-world"></div>
     <div id="searchResult" class="result" aria-live="polite">Select an algorithm and run the experiment.</div>
     <p style="margin-top:12px">Green = discovered path · Purple = explored cell · Dark = obstacle.</p>
+    
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>BFS (Breadth-First Search):</strong>
+  Explores nearby nodes level by level.</p>
+
+  <p><strong>DFS (Depth-First Search):</strong>
+  Explores one path deeply before backtracking.</p>
+
+  <p><strong>UCS (Uniform Cost Search):</strong>
+  Expands the path with the lowest total cost.</p>
+
+  <p><strong>Greedy Best-First Search:</strong>
+  Selects the node that appears closest to the goal using a heuristic.</p>
+
+  <p><strong>A* Search:</strong>
+  Combines the actual path cost (g) and estimated remaining cost (h):
+  f(n) = g(n) + h(n).</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  These algorithms explore a grid to find a route from the starting point to the goal.</p>
+</div>
+
   </div>
 
   <div class="lab">
@@ -945,6 +1015,29 @@ footer strong{color:var(--cyan)}
     <div id="bayesBar" class="bayes-fill" style="width:0%"></div>
   </div>
   <p id="bayesPercentage">Belief: 0%</p>
+  
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Bayes' Theorem:</strong>
+  A mathematical method for updating probabilities when new evidence becomes available.</p>
+
+  <p><strong>Prior Probability:</strong>
+  The initial probability of an event before considering new evidence.</p>
+
+  <p><strong>Likelihood:</strong>
+  The probability of observing evidence if a particular event is true.</p>
+
+  <p><strong>Evidence:</strong>
+  The observed information used to update our belief.</p>
+
+  <p><strong>Posterior Probability:</strong>
+  The updated probability after considering the evidence.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The Bayesian calculator combines prior probability and likelihood to calculate a posterior probability.</p>
+</div>
+
 </div>
 
   <div class="lab">
@@ -958,6 +1051,32 @@ footer strong{color:var(--cyan)}
       <button onclick="resetGame()">New Game</button>
     </div>
     <div id="gameResult" class="result" aria-live="polite">You play X. The computer plays O.</div>
+    
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Minimax Algorithm:</strong>
+  A decision-making algorithm that selects the best move while assuming the opponent also plays optimally.</p>
+
+  <p><strong>Game Tree:</strong>
+  A representation of possible moves and future game states.</p>
+
+  <p><strong>MAX Player:</strong>
+  Tries to maximize the game score.</p>
+
+  <p><strong>MIN Player:</strong>
+  Tries to minimize the opponent's score.</p>
+
+  <p><strong>Recursion:</strong>
+  The algorithm repeatedly explores future game states to evaluate possible moves.</p>
+
+  <p><strong>Optimal Move:</strong>
+  The move that gives the best possible outcome according to the search.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The AI uses Minimax to evaluate possible Tic-Tac-Toe moves and select a strategic move.</p>
+</div>
+
   </div>
 
   
@@ -1022,6 +1141,29 @@ footer strong{color:var(--cyan)}
     Educational assessment only. This tool cannot diagnose diseases
     or replace a qualified healthcare professional.
   </p>
+  
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Expert System:</strong>
+  An AI system that uses stored knowledge and rules to provide recommendations.</p>
+
+  <p><strong>Knowledge Base:</strong>
+  A collection of facts and information about a particular domain.</p>
+
+  <p><strong>Rule-Based System:</strong>
+  Uses IF–THEN rules to process information and produce results.</p>
+
+  <p><strong>Inference Engine:</strong>
+  Applies logical rules to available information to reach conclusions.</p>
+
+  <p><strong>Decision Support:</strong>
+  Helps users understand possible outcomes based on provided information.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The medical assistant evaluates selected symptoms and applies predefined rules to display possible conditions and guidance. It does not provide a medical diagnosis.</p>
+</div>
+
 </div>
 
 <section id="ml-playground">
@@ -1084,6 +1226,32 @@ footer strong{color:var(--cyan)}
     </p>
 
   </div>
+  
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Machine Learning:</strong>
+  A branch of AI that enables systems to learn patterns from data.</p>
+
+  <p><strong>Dataset:</strong>
+  A collection of examples used to train or evaluate a model.</p>
+
+  <p><strong>Features:</strong>
+  Input values used by a machine learning model to make predictions.</p>
+
+  <p><strong>Labels:</strong>
+  The categories or target outputs associated with training examples.</p>
+
+  <p><strong>Training:</strong>
+  The process of using examples to prepare a model for prediction.</p>
+
+  <p><strong>1-Nearest Neighbor:</strong>
+  Predicts a category using the label of the closest training example.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The playground uses 1-Nearest Neighbor to classify a new numerical value as Low or High based on the training examples.</p>
+</div>
+
 </section>
 
 <section id="neural-playground" class="container reveal">
@@ -1138,6 +1306,31 @@ footer strong{color:var(--cyan)}
     Educational demonstration: this experiment simulates one artificial
     neuron, not a complete trained neural network.
   </p>
+
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Artificial Neural Network:</strong>
+  A computing model inspired by how biological neurons process information.</p>
+
+  <p><strong>Artificial Neuron:</strong>
+  A basic processing unit that receives inputs and produces an output.</p>
+
+  <p><strong>Weights:</strong>
+  Numerical values that determine the influence of each input.</p>
+
+  <p><strong>Bias:</strong>
+  An additional value that shifts the weighted sum.</p>
+
+  <p><strong>Weighted Sum:</strong>
+  The sum of inputs multiplied by their weights, plus the bias.</p>
+
+  <p><strong>Activation Function:</strong>
+  A function that transforms a neuron's weighted sum into its output. Examples include Sigmoid, ReLU and Tanh.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The playground simulates one artificial neuron using two inputs, weights, bias and a selectable activation function.</p>
+</div>
 
 </section>
 
