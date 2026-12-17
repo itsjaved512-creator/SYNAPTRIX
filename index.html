@@ -1009,31 +1009,37 @@ function winner(b){
   return null;
 }
 
-function minimax(b,isMax){
+
+function minimax(b,isMax,depth=0){
   const result=winner(b);
-  if(result==="O") return 10;
-  if(result==="X") return -10;
+
+  if(result==="O") return 10-depth;
+  if(result==="X") return depth-10;
   if(b.every(Boolean)) return 0;
 
   if(isMax){
     let best=-Infinity;
+
     for(let i=0;i<9;i++){
       if(!b[i]){
         b[i]="O";
-        best=Math.max(best,minimax(b,false));
+        best=Math.max(best,minimax(b,false,depth+1));
         b[i]="";
       }
     }
+
     return best;
   }else{
     let best=Infinity;
+
     for(let i=0;i<9;i++){
       if(!b[i]){
         b[i]="X";
-        best=Math.min(best,minimax(b,true));
+        best=Math.min(best,minimax(b,true,depth+1));
         b[i]="";
       }
     }
+
     return best;
   }
 }
