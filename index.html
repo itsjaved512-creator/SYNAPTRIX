@@ -513,6 +513,67 @@ footer strong{color:var(--cyan)}
   color: var(--muted);
 }
 
+/* NEURAL NETWORK PLAYGROUND */
+
+#neural-playground {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+#neural-playground .medical-form {
+  margin-top: 25px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+#neural-playground .medical-form h3 {
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+#neural-playground .medical-form label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+#neural-playground .medical-form input,
+#neural-playground .medical-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface2);
+  color: var(--text);
+}
+
+#neural-playground .medical-form input:focus,
+#neural-playground .medical-form select:focus {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+#neural-playground .medical-form button {
+  margin-top: 18px;
+}
+
+#neural-playground .result {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  line-height: 1.8;
+}
+
+#neural-playground .result strong {
+  color: var(--cyan);
+}
+
 </style>
 </head>
 
@@ -528,6 +589,7 @@ footer strong{color:var(--cyan)}
       <a href="#modules">AI Modules</a>
       <a href="#laboratory">AI Laboratory</a>
       <a href="#ml-playground">ML Playground</a>
+      <a href="#neural-playground">Neural Networks</a>
       <a href="#evaluation">Evaluation</a>
     </div>
   </div>
@@ -1022,6 +1084,61 @@ footer strong{color:var(--cyan)}
     </p>
 
   </div>
+</section>
+
+<section id="neural-playground" class="container reveal">
+
+  <p class="eyebrow">EXPERIMENT 06 — NEURAL NETWORKS</p>
+
+  <h2 class="section-title">
+    Inside a Neural<br>
+    <span class="gradient">Network.</span>
+  </h2>
+
+  <p class="section-intro">
+    Explore how an artificial neuron processes inputs, applies weights
+    and bias, and produces an output through an activation function.
+  </p>
+
+  <div class="medical-form">
+
+    <h3>01 — Configure Your Neuron</h3>
+
+    <label for="nnInput1">Input 1</label>
+    <input type="number" id="nnInput1" value="2" step="0.1">
+
+    <label for="nnWeight1">Weight 1</label>
+    <input type="number" id="nnWeight1" value="0.5" step="0.1">
+
+    <label for="nnInput2">Input 2</label>
+    <input type="number" id="nnInput2" value="3" step="0.1">
+
+    <label for="nnWeight2">Weight 2</label>
+    <input type="number" id="nnWeight2" value="0.8" step="0.1">
+
+    <label for="nnBias">Bias</label>
+    <input type="number" id="nnBias" value="0.2" step="0.1">
+
+    <label for="nnActivation">Activation Function</label>
+    <select id="nnActivation">
+      <option value="sigmoid">Sigmoid</option>
+      <option value="relu">ReLU</option>
+      <option value="tanh">Tanh</option>
+    </select>
+
+    <button onclick="runNeuron()">Run Neural Network</button>
+
+    <div id="nnResult" class="result" aria-live="polite">
+      Your neuron output will appear here.
+    </div>
+
+  </div>
+
+  <p class="medical-disclaimer">
+    Educational demonstration: this experiment simulates one artificial
+    neuron, not a complete trained neural network.
+  </p>
+
 </section>
 
 </section>
@@ -1596,6 +1713,46 @@ function predictML(){
     "<strong>Predicted category: " + nearest.label + "</strong>" +
     "<p>Test value: " + value + "</p>" +
     "<p>Closest training example: " + nearest.input + "</p>";
+}
+
+// NEURAL NETWORK PLAYGROUND
+
+function runNeuron(){
+
+  const fields = ["nnInput1", "nnWeight1", "nnInput2", "nnWeight2", "nnBias"];
+
+  const values = fields.map(id =>
+    document.getElementById(id).value.trim()
+  );
+
+  if(values.some(value => value === "" || !Number.isFinite(Number(value)))){
+    alert("Please enter valid numbers in all fields.");
+    return;
+  }
+
+  const [x1, w1, x2, w2, bias] = values.map(Number);
+
+  const weightedSum = (x1 * w1) + (x2 * w2) + bias;
+
+  const activation = document.getElementById("nnActivation").value;
+
+  let output;
+
+  if(activation === "sigmoid"){
+    output = 1 / (1 + Math.exp(-weightedSum));
+  }
+  else if(activation === "relu"){
+    output = Math.max(0, weightedSum);
+  }
+  else {
+    output = Math.tanh(weightedSum);
+  }
+
+  document.getElementById("nnResult").innerHTML =
+    "<strong>Neuron calculation completed!</strong>" +
+    "<p>Weighted sum: " + weightedSum.toFixed(4) + "</p>" +
+    "<p>Activation function: " + activation.toUpperCase() + "</p>" +
+    "<p>Final neuron output: " + output.toFixed(4) + "</p>";
 }
 
 /* CASPAM CHECKLIST */
