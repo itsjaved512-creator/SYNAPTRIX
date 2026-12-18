@@ -1,0 +1,2535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SYNAPTRIX — An interactive artificial intelligence learning and experimentation platform.">
+<title>SYNAPTRIX | The Intelligence Revolution</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#070914;
+  --surface:#101426;
+  --surface2:#151c32;
+  --text:#f3f5ff;
+  --muted:#a2abc3;
+  --purple:#a78bfa;
+  --blue:#60a5fa;
+  --cyan:#67e8f9;
+  --border:rgba(167,139,250,.2);
+  --gradient:linear-gradient(120deg,#a78bfa,#60a5fa,#67e8f9);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,91%);margin:auto}
+section{padding:90px 0;scroll-margin-top:80px}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,9,20,.9);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  min-height:72px;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:20px;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:23px;font-weight:700;letter-spacing:2px;
+  background:var(--gradient);
+  -webkit-background-clip:text;color:transparent;
+}
+.nav-links{display:flex;gap:23px;align-items:center}
+.nav-links a{font-size:13px;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;background:none;color:white;
+  border:1px solid var(--border);padding:7px 12px;border-radius:8px;
+}
+.hero{
+  min-height:650px;display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:40px;
+  position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;
+  width:550px;height:550px;
+  background:radial-gradient(circle,rgba(115,75,230,.18),transparent 70%);
+  top:0;right:-100px;pointer-events:none;
+}
+.eyebrow{
+  color:var(--cyan);font-size:11px;
+  font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:20px;
+}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+h1{font-size:clamp(44px,6vw,76px);letter-spacing:-3px}
+.gradient{
+  background:linear-gradient(
+    120deg,
+    #a78bfa,
+    #60a5fa,
+    #67e8f9,
+    #a78bfa
+  );
+  background-size:300% 300%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:gradientFlow 6s ease infinite;
+}
+
+@keyframes gradientFlow{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.hero-description{
+  max-width:600px;color:var(--muted);
+  font-size:16px;margin:24px 0 30px;
+}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 22px;
+  border-radius:9px;font-weight:700;font-size:13px;
+  transition:.25s;border:1px solid var(--border);
+}
+.btn-primary{
+  background:var(--gradient);color:#090b18;border:0;
+}
+.btn-secondary{background:var(--surface);color:var(--text)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #7c65ed30}
+.hero-visual{display:flex;justify-content:center;align-items:center;min-height:350px}
+.orb{
+  width:280px;height:280px;border-radius:50%;
+  position:relative;
+  background:radial-gradient(circle at 35% 30%,#b7a4ff,#5b46b5 35%,#15254b 70%,#070914);
+  box-shadow:0 0 70px #7860e955,0 0 140px #4b8aff20;
+  animation:float 5s ease-in-out infinite;
+}
+.orb:before,.orb:after{
+  content:"";position:absolute;inset:-22px;
+  border:1px solid #9b8cff70;border-radius:50%;
+  transform:rotateX(65deg) rotateY(15deg);
+}
+.orb:after{inset:-45px;transform:rotateX(70deg) rotateY(-25deg);border-color:#60dafa55}
+@keyframes float{50%{transform:translateY(-17px) scale(1.025)}}
+
+/* ORB HOVER GLOW AND ROTATION */
+.orb{
+  transition: filter .4s ease, box-shadow .4s ease;
+}
+
+.orb:before,
+.orb:after{
+  animation: orbRotate 12s linear infinite;
+  transition: border-color .4s ease;
+}
+
+.orb:after{
+  animation-direction: reverse;
+}
+
+.orb:hover{
+  filter: brightness(1.2);
+  box-shadow:
+    0 0 85px #a78bfa99,
+    0 0 150px #60dafa66,
+    0 0 210px #7860e933;
+}
+
+.orb:hover:before{
+  border-color: #a78bfa;
+}
+
+.orb:hover:after{
+  border-color: #60dafa;
+}
+
+@keyframes orbRotate{
+  from{
+    rotate: 0deg;
+  }
+  to{
+    rotate: 360deg;
+  }
+}
+
+.stats{
+  display:flex;gap:35px;flex-wrap:wrap;margin-top:40px;
+}
+.stat strong{display:block;font:700 25px 'Space Grotesk';color:var(--cyan)}
+.stat span{font-size:11px;color:var(--muted)}
+
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font-size:clamp(30px,4vw,43px);margin-bottom:12px}
+.section-heading p{color:var(--muted);max-width:650px;margin:auto;font-size:14px}
+
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.card{
+  padding:23px;background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:15px;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--purple);background:var(--surface2)}
+.card-icon{font-size:25px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted)}
+.tag{
+  display:inline-block;font-size:10px;
+  color:var(--cyan);letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.lab-section{background:linear-gradient(180deg,transparent,#10142655,transparent)}
+.lab{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:17px;padding:25px;margin:20px 0;
+}
+.lab h3{font-size:21px;margin-bottom:10px}
+.lab p{color:var(--muted);font-size:13px;margin-bottom:15px}
+.lab-controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.lab button{
+  padding:9px 15px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);
+  border-radius:8px;font-size:12px;
+}
+.lab button:hover{border-color:var(--cyan)}
+.result{
+  padding:14px;border-radius:9px;
+  background:#080c1b;border:1px solid var(--border);
+  color:var(--cyan);font-size:13px;
+  min-height:45px;overflow-wrap:anywhere;
+}
+.grid-world{
+  display:grid;grid-template-columns:repeat(6,40px);
+  gap:5px;margin:15px 0;
+}
+.cell{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  background:#1b2440;border:1px solid #35415e;
+  border-radius:6px;font-size:17px;
+}
+.cell.wall{background:#33344d}
+.cell.visited{background:#453d79}
+.cell.path{background:#087c75}
+.tic{
+  display:grid;grid-template-columns:repeat(3,75px);
+  gap:7px;margin:18px 0;
+}
+.tic button{
+  height:75px;font-size:27px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:9px;color:var(--cyan);
+}
+.tic button:disabled{cursor:default}
+
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+
+.bayes-visual{
+  margin-top:15px;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+}
+.bayes-visual p{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.bayes-bar{
+  width:100%;
+  height:14px;
+  background:var(--surface2);
+  border-radius:20px;
+  overflow:hidden;
+}
+.bayes-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:20px;
+  transition:width .5s ease;
+}
+#bayesPercentage{
+  margin-top:10px;
+  color:var(--cyan);
+  font-weight:700;
+}
+
+.module{
+  padding:20px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface);
+}
+.module span{color:var(--purple);font-size:11px;font-weight:700}
+.module h3{font-size:16px;margin:8px 0}
+.module p{font-size:12px;color:var(--muted)}
+
+.module{
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.module:hover{
+  border-color:var(--purple);
+  transform:translateY(-3px);
+}
+
+.module summary{
+  list-style:none;
+  cursor:pointer;
+}
+
+.module summary::-webkit-details-marker{
+  display:none;
+}
+
+.module summary::after{
+  content:"+";
+  display:inline-block;
+  color:var(--purple);
+  font-size:22px;
+  font-weight:700;
+  margin-top:12px;
+}
+
+.module[open] summary::after{
+  content:"−";
+}
+
+.lesson-content{
+  border-top:1px solid var(--border);
+  margin-top:16px;
+  padding-top:14px;
+}
+
+.lesson-content h4{
+  color:var(--purple);
+  font-size:14px;
+  margin:16px 0 8px;
+}
+
+.lesson-content ul{
+  padding-left:20px;
+  margin:8px 0;
+}
+
+.lesson-content li,
+.lesson-content p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.lesson-content details{
+  background:var(--surface);
+  padding:10px;
+  border-radius:8px;
+  margin-top:10px;
+}
+
+.lesson-content details summary{
+  color:var(--purple);
+  font-size:13px;
+  font-weight:700;
+}
+
+.rubric{
+  width:100%;border-collapse:collapse;
+  font-size:13px;margin-top:20px;
+}
+.rubric th,.rubric td{
+  text-align:left;padding:12px 9px;
+  border-bottom:1px solid var(--border);
+}
+.rubric th{color:var(--cyan)}
+.rubric input{accent-color:#a78bfa;width:17px;height:17px}
+.progress{
+  height:9px;background:#252b43;
+  border-radius:10px;overflow:hidden;margin:15px 0;
+}
+.progress-bar{
+  width:0;height:100%;
+  background:var(--gradient);transition:.3s;
+}
+footer{
+  padding:35px 0;border-top:1px solid var(--border);
+  text-align:center;color:var(--muted);font-size:12px;
+}
+footer strong{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;padding-top:65px;text-align:center}
+  .hero-description{margin-left:auto;margin-right:auto}
+  .actions,.stats{justify-content:center}
+  .hero-visual{min-height:280px}
+  .cards,.module-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:72px;left:0;right:0;
+    background:#101426;padding:20px;
+    flex-direction:column;align-items:flex-start;
+  }
+  .nav-links.open{display:flex}
+  .cards,.module-grid{grid-template-columns:1fr}
+  .orb{width:210px;height:210px}
+  section{padding:65px 0}
+  .lab{padding:17px}
+  .grid-world{grid-template-columns:repeat(6, minmax(28px,40px))}
+  .cell{width:100%;height:auto;aspect-ratio:1}
+  .rubric{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* Smart Medical Assistant */
+.medical-form{
+  display:grid;
+  gap:14px;
+  margin-top:18px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+}
+
+.medical-form h4{
+  color:var(--cyan);
+  font-size:16px;
+  margin:0;
+}
+
+.medical-form p{
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
+}
+
+.symptom-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+  margin:8px 0 12px;
+}
+
+.symptom-option{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.symptom-option:hover{
+  border-color:var(--purple);
+  transform:translateY(-2px);
+}
+
+.symptom-option:has(input:checked){
+  border-color:var(--purple);
+  background:rgba(167,139,250,.13);
+}
+
+.symptom-option input{
+  accent-color:var(--purple);
+  width:16px;
+  height:16px;
+}
+
+.medical-form label:not(.symptom-option){
+  color:var(--text);
+  font-size:13px;
+  font-weight:600;
+}
+
+.medical-form input[type="number"],
+.medical-form select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--surface2);
+  color:var(--text);
+  color-scheme:dark;
+  outline:none;
+  font:inherit;
+}
+
+.medical-form input:focus,
+.medical-form select:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(167,139,250,.15);
+}
+
+.medical-disclaimer{
+  margin-top:14px;
+  padding:12px;
+  border-left:3px solid var(--cyan);
+  background:var(--surface);
+  color:var(--muted);
+  font-size:12px;
+  border-radius:6px;
+}
+
+/* MACHINE LEARNING PLAYGROUND */
+
+#ml-playground {
+  padding: 70px 0;
+}
+
+#ml-playground .medical-form {
+  margin: 25px 0;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+#ml-playground .medical-form h3 {
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+#ml-playground .medical-form label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+#ml-playground .medical-form input,
+#ml-playground .medical-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface2);
+  color: var(--text);
+  outline: none;
+}
+
+#ml-playground .medical-form input:focus,
+#ml-playground .medical-form select:focus {
+  border-color: var(--cyan);
+}
+
+#ml-playground .medical-form button {
+  margin-top: 16px;
+}
+
+#ml-playground .result {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  line-height: 1.7;
+}
+
+#ml-playground .result strong {
+  color: var(--cyan);
+}
+
+#ml-playground #mlExamples p {
+  padding: 9px 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--muted);
+}
+
+/* NEURAL NETWORK PLAYGROUND */
+
+#neural-playground {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+#neural-playground .medical-form {
+  margin-top: 25px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+#neural-playground .medical-form h3 {
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+#neural-playground .medical-form label {
+  display: block;
+  margin: 16px 0 8px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+#neural-playground .medical-form input,
+#neural-playground .medical-form select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface2);
+  color: var(--text);
+}
+
+#neural-playground .medical-form input:focus,
+#neural-playground .medical-form select:focus {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+#neural-playground .medical-form button {
+  margin-top: 18px;
+}
+
+#neural-playground .result {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  line-height: 1.8;
+}
+
+#neural-playground .result strong {
+  color: var(--cyan);
+}
+
+/* AI CONCEPT EXPLANATION CARDS */
+
+.concept-guide {
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.8;
+  animation: conceptReveal 0.7s ease both;
+}
+
+.concept-guide h4 {
+  color: var(--cyan);
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.concept-guide p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+.concept-guide strong {
+  color: var(--text);
+}
+
+.concept-guide p:hover {
+  color: var(--text);
+  transform: translateX(5px);
+  transition: 0.25s ease;
+}
+
+@keyframes conceptReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FINAL SUBTLE LAB ANIMATION */
+.lab{
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.lab:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(167,139,250,.13);
+  border-color: rgba(167,139,250,.55);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .lab{
+    transition: none;
+  }
+  .lab:hover{
+    transform: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">SYNAPTRIX</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#modules">AI Modules</a>
+      <a href="#laboratory">AI Laboratory</a>
+      <a href="#ml-playground">ML Playground</a>
+      <a href="#neural-playground">Neural Networks</a>
+      <a href="#evaluation">Evaluation</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero container" id="home">
+  <div>
+    <p class="eyebrow">Artificial Intelligence · Interactive Learning</p>
+    <h1>The Intelligence <span class="gradient">Revolution.</span></h1>
+    <p class="hero-description">
+      Explore the foundations of Artificial Intelligence through
+      interactive experiments, intelligent algorithms, logical reasoning
+      and computational simulations.
+    </p>
+    <div class="actions">
+      <a href="#laboratory" class="btn btn-primary">Explore AI Laboratory ↗</a>
+      <a href="#modules" class="btn btn-secondary">Explore Course</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>09</strong><span>Learning modules</span></div>
+      <div class="stat"><strong>04</strong><span>Interactive experiments</span></div>
+      <div class="stat"><strong>100%</strong><span>Browser based</span></div>
+    </div>
+  </div>
+  <div class="hero-visual"><div class="orb"></div></div>
+</section>
+
+<section id="about" class="container reveal">
+  <div class="section-heading">
+    <p class="eyebrow">01 — ABOUT SYNAPTRIX</p>
+    <h2>Where intelligence meets <span class="gradient">innovation.</span></h2>
+    <p>
+      SYNAPTRIX is an interactive educational platform designed to
+      demonstrate how intelligent systems represent knowledge,
+      solve problems, reason under uncertainty and make decisions.
+    </p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Understand AI</h3>
+      <p>Explore intelligent agents, knowledge representation, learning and reasoning.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Experiment with algorithms</h3>
+      <p>Observe search strategies, optimization and decision-making techniques.</p>
+    </article>
+    <article class="card">
+      <div class="card-icon">📊</div>
+      <h3>Evaluate performance</h3>
+      <p>Examine results, compare strategies and understand algorithmic behavior.</p>
+    </article>
+  </div>
+</section>
+
+<section id="modules" class="container reveal">
+  <div class="section-heading">
+    <p class="eyebrow">02 — COURSE STRUCTURE</p>
+    <h2>Explore the world of <span class="gradient">Artificial Intelligence.</span></h2>
+    <p>Core learning areas supported by examples and interactive demonstrations.</p>
+  </div>
+
+ 
+<div class="module-grid">
+
+  <details class="module">
+    <summary>
+      <span>MODULE 01</span>
+      <h3>Introduction to AI</h3>
+      <p>Understand artificial intelligence, intelligent agents and real-world applications.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>What is Artificial Intelligence?</li>
+        <li>History, goals and foundations of AI.</li>
+        <li>Types of AI: narrow AI and general AI.</li>
+        <li>Intelligent agents and their environments.</li>
+        <li>PEAS: Performance, Environment, Actuators and Sensors.</li>
+        <li>Rational agents and decision-making.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A self-driving car observes roads through sensors, decides how to move and uses actuators to control steering and speed.</p>
+      <h4>Knowledge check</h4>
+      <p>What are the four components of PEAS?</p>
+      <details><summary>Show answer</summary><p>Performance measure, Environment, Actuators and Sensors.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 02</span>
+      <h3>Knowledge Representation</h3>
+      <p>Learn how AI systems store facts, relationships and logical knowledge.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Knowledge representation and its importance.</li>
+        <li>Facts, rules and relationships.</li>
+        <li>Propositional logic and logical operators.</li>
+        <li>First-order logic and predicates.</li>
+        <li>Semantic networks and knowledge graphs.</li>
+        <li>Knowledge-based systems.</li>
+        <li>Inference engines and rule-based reasoning.</li>
+        <li>Forward chaining and backward chaining.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>Rule: If a person has a fever and cough, the system may recommend checking for a respiratory infection. This is a simplified rule-based example, not a medical diagnosis.</p>
+      <h4>Knowledge check</h4>
+      <p>What is the difference between a fact and a rule?</p>
+      <details><summary>Show answer</summary><p>A fact represents stored information; a rule describes a condition and a conclusion.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 03</span>
+      <h3>Uninformed Search</h3>
+      <p>Explore search strategies that find solutions without heuristic guidance.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Problem formulation and state spaces.</li>
+        <li>Initial state, goal state and actions.</li>
+        <li>Search trees and search strategies.</li>
+        <li>Breadth-First Search (BFS).</li>
+        <li>Depth-First Search (DFS).</li>
+        <li>Uniform-Cost Search (UCS).</li>
+        <li>Completeness, optimality, time and space complexity.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>BFS explores nearby locations first, while DFS follows one path deeply before backtracking.</p>
+      <h4>Knowledge check</h4>
+      <p>Which search algorithm explores nodes level by level?</p>
+      <details><summary>Show answer</summary><p>Breadth-First Search (BFS).</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 04</span>
+      <h3>Informed Search</h3>
+      <p>Use heuristic knowledge to guide search toward promising solutions.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Heuristic functions.</li>
+        <li>Greedy Best-First Search.</li>
+        <li>A* Search algorithm.</li>
+        <li>Path cost and estimated remaining cost.</li>
+        <li>Evaluation function: f(n) = g(n) + h(n).</li>
+        <li>Admissible and consistent heuristics.</li>
+        <li>Comparing informed and uninformed search.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A navigation system can use estimated distance to the destination to guide its route search.</p>
+      <h4>Knowledge check</h4>
+      <p>What does h(n) represent in A*?</p>
+      <details><summary>Show answer</summary><p>It estimates the remaining cost from the current node to the goal.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 05</span>
+      <h3>Optimization</h3>
+      <p>Understand how AI searches for better solutions in complex problem spaces.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Optimization problems and objective functions.</li>
+        <li>Local search and state-space landscapes.</li>
+        <li>Hill Climbing algorithm.</li>
+        <li>Local maxima, plateaus and ridges.</li>
+        <li>Random-restart hill climbing.</li>
+        <li>Simulated Annealing.</li>
+        <li>Exploration versus exploitation.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A timetable system can search for a schedule that minimizes clashes between classes.</p>
+      <h4>Knowledge check</h4>
+      <p>What problem can cause basic hill climbing to stop before finding the best solution?</p>
+      <details><summary>Show answer</summary><p>It can get stuck at a local maximum, plateau or ridge.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 06</span>
+      <h3>Game Playing</h3>
+      <p>Study adversarial search and decision-making in competitive environments.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Game trees and game states.</li>
+        <li>Two-player adversarial search.</li>
+        <li>MAX and MIN players.</li>
+        <li>Minimax algorithm.</li>
+        <li>Utility and evaluation functions.</li>
+        <li>Alpha-Beta Pruning.</li>
+        <li>Reducing unnecessary search.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>In Tic-Tac-Toe, an AI can examine possible moves and choose one that maximizes its chance of winning while considering the opponent's response.</p>
+      <h4>Knowledge check</h4>
+      <p>Why is alpha-beta pruning useful?</p>
+      <details><summary>Show answer</summary><p>It eliminates branches that cannot affect the final minimax decision, reducing search work.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 07</span>
+      <h3>Probabilistic Reasoning</h3>
+      <p>Learn how intelligent systems reason when information is uncertain.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Probability fundamentals and uncertainty.</li>
+        <li>Prior and posterior probabilities.</li>
+        <li>Conditional probability.</li>
+        <li>Bayes' Theorem.</li>
+        <li>Bayesian inference and belief updating.</li>
+        <li>Introduction to Bayesian networks.</li>
+        <li>Decision-making under uncertainty.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>An email filter updates the probability that a message is spam after examining suspicious words and other evidence.</p>
+      <h4>Knowledge check</h4>
+      <p>What does Bayes' Theorem help us calculate?</p>
+      <details><summary>Show answer</summary><p>The probability of a hypothesis given observed evidence.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 08</span>
+      <h3>Machine Learning</h3>
+      <p>Discover how systems learn patterns from data and make predictions.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Introduction to Machine Learning.</li>
+        <li>Supervised learning and labelled data.</li>
+        <li>Unsupervised learning and clustering.</li>
+        <li>Classification and regression.</li>
+        <li>Training, validation and testing datasets.</li>
+        <li>Overfitting and underfitting.</li>
+        <li>Model evaluation and accuracy.</li>
+        <li>Introduction to neural networks.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A model learns from labelled images of cats and dogs and predicts the class of a new image.</p>
+      <h4>Knowledge check</h4>
+      <p>What is the main difference between supervised and unsupervised learning?</p>
+      <details><summary>Show answer</summary><p>Supervised learning uses labelled examples; unsupervised learning finds patterns in data without provided labels.</p></details>
+    </div>
+  </details>
+
+  <details class="module">
+    <summary>
+      <span>MODULE 09</span>
+      <h3>Intelligent Applications</h3>
+      <p>Connect AI concepts with practical systems and responsible development.</p>
+    </summary>
+    <div class="lesson-content">
+      <h4>What you will learn</h4>
+      <ul>
+        <li>Natural Language Processing (NLP).</li>
+        <li>Computer vision and image recognition.</li>
+        <li>Robotics and autonomous systems.</li>
+        <li>Recommendation systems.</li>
+        <li>AI applications in healthcare, education and industry.</li>
+        <li>Responsible AI and ethical considerations.</li>
+        <li>Bias, privacy, transparency and explainability.</li>
+        <li>Building and evaluating practical AI solutions.</li>
+      </ul>
+      <h4>Example</h4>
+      <p>A computer vision system identifies objects in an image, while an NLP system interprets human language.</p>
+      <h4>Knowledge check</h4>
+      <p>Why is explainability important in AI?</p>
+      <details><summary>Show answer</summary><p>It helps people understand how an AI system reaches its decisions and evaluate whether those decisions are appropriate.</p></details>
+    </div>
+  </details>
+
+</div>
+
+</section>
+
+<section id="laboratory" class="lab-section">
+<div class="container reveal">
+  <div class="section-heading">
+    <p class="eyebrow">03 — INTERACTIVE AI LABORATORY</p>
+    <h2>Experiment. Observe. <span class="gradient">Understand.</span></h2>
+    <p>Run small browser-based demonstrations and observe how AI concepts work.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Experiment 01 — Search Algorithms</h3>
+    <p>
+      Explore a grid-based pathfinding problem. The demonstration compares
+      breadth-first search (BFS) and depth-first search (DFS) on the same grid.
+    </p>
+    <div class="lab-controls">
+     <select id="searchType">
+  <option value="bfs">Breadth-First Search (BFS)</option>
+  <option value="dfs">Depth-First Search (DFS)</option>
+  <option value="ucs">Uniform Cost Search (UCS)</option>
+  <option value="greedy">Greedy Best-First Search</option>
+  <option value="astar">A* Search</option>
+</select>
+      <button onclick="runSearch()">Run Search</button>
+      <button onclick="resetSearch()">Reset Grid</button>
+    </div>
+    <div id="searchGrid" class="grid-world"></div>
+    <div id="searchResult" class="result" aria-live="polite">Select an algorithm and run the experiment.</div>
+    <p style="margin-top:12px">Green = discovered path · Purple = explored cell · Dark = obstacle.</p>
+    
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>BFS (Breadth-First Search):</strong>
+  Explores nearby nodes level by level.</p>
+
+  <p><strong>DFS (Depth-First Search):</strong>
+  Explores one path deeply before backtracking.</p>
+
+  <p><strong>UCS (Uniform Cost Search):</strong>
+  Expands the path with the lowest total cost.</p>
+
+  <p><strong>Greedy Best-First Search:</strong>
+  Selects the node that appears closest to the goal using a heuristic.</p>
+
+  <p><strong>A* Search:</strong>
+  Combines the actual path cost (g) and estimated remaining cost (h):
+  f(n) = g(n) + h(n).</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  These algorithms explore a grid to find a route from the starting point to the goal.</p>
+</div>
+
+  </div>
+
+  <div class="lab">
+    <h3>Experiment 02 — Bayesian Reasoning</h3>
+    <p>
+      Bayesian inference updates a prior belief after observing evidence.
+      This simplified demonstration calculates a posterior probability.
+    </p>
+    <div class="lab-controls">
+      <label>Prior probability (%)
+        <input type="number" id="prior" min="1" max="99" value="20">
+      </label>
+      <label>Likelihood of evidence if event occurs (%)
+        <input type="number" id="likelihood" min="1" max="99" value="80">
+      </label>
+      <label>Likelihood of evidence if event does not occur (%)
+        <input type="number" id="falseLikelihood" min="1" max="99" value="20">
+      </label>
+      <button onclick="calculateBayes()">Update Belief</button>
+    </div>
+    <div id="bayesResult" class="result" aria-live="polite">Enter values and update the belief.</div>
+  </div>
+
+<div class="bayes-visual">
+  <p>UPDATED BELIEF VISUALIZATION</p>
+  <div class="bayes-bar">
+    <div id="bayesBar" class="bayes-fill" style="width:0%"></div>
+  </div>
+  <p id="bayesPercentage">Belief: 0%</p>
+  
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Bayes' Theorem:</strong>
+  A mathematical method for updating probabilities when new evidence becomes available.</p>
+
+  <p><strong>Prior Probability:</strong>
+  The initial probability of an event before considering new evidence.</p>
+
+  <p><strong>Likelihood:</strong>
+  The probability of observing evidence if a particular event is true.</p>
+
+  <p><strong>Evidence:</strong>
+  The observed information used to update our belief.</p>
+
+  <p><strong>Posterior Probability:</strong>
+  The updated probability after considering the evidence.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The Bayesian calculator combines prior probability and likelihood to calculate a posterior probability.</p>
+</div>
+
+</div>
+
+  <div class="lab">
+    <h3>Experiment 03 — Minimax Game</h3>
+    <p>
+      Play Tic-Tac-Toe against a computer opponent.
+      The computer uses minimax to select its move.
+    </p>
+    <div class="tic" id="ticBoard"></div>
+    <div class="lab-controls">
+      <button onclick="resetGame()">New Game</button>
+    </div>
+    <div id="gameResult" class="result" aria-live="polite">You play X. The computer plays O.</div>
+    
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Minimax Algorithm:</strong>
+  A decision-making algorithm that selects the best move while assuming the opponent also plays optimally.</p>
+
+  <p><strong>Game Tree:</strong>
+  A representation of possible moves and future game states.</p>
+
+  <p><strong>MAX Player:</strong>
+  Tries to maximize the game score.</p>
+
+  <p><strong>MIN Player:</strong>
+  Tries to minimize the opponent's score.</p>
+
+  <p><strong>Recursion:</strong>
+  The algorithm repeatedly explores future game states to evaluate possible moves.</p>
+
+  <p><strong>Optimal Move:</strong>
+  The move that gives the best possible outcome according to the search.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The AI uses Minimax to evaluate possible Tic-Tac-Toe moves and select a strategic move.</p>
+</div>
+
+  </div>
+
+  
+<div class="lab">
+  <h3>Experiment 04 — Smart Medical Assistant</h3>
+  <p>
+    Describe your symptoms and let the AI-based rule system
+    assess possible common health conditions and recommend next steps.
+  </p>
+
+  
+<div class="medical-form">
+
+  <h4>Select Your Symptoms</h4>
+  <p>Select all symptoms you are experiencing.</p>
+
+  <div id="medicalSymptoms" class="symptom-grid">
+
+    <label class="symptom-option"><input type="checkbox" value="fever"> Fever</label>
+    <label class="symptom-option"><input type="checkbox" value="headache"> Headache</label>
+    <label class="symptom-option"><input type="checkbox" value="cough"> Cough</label>
+    <label class="symptom-option"><input type="checkbox" value="sore throat"> Sore throat</label>
+    <label class="symptom-option"><input type="checkbox" value="runny nose"> Runny nose</label>
+    <label class="symptom-option"><input type="checkbox" value="sneezing"> Sneezing</label>
+    <label class="symptom-option"><input type="checkbox" value="body ache"> Body aches</label>
+    <label class="symptom-option"><input type="checkbox" value="chills"> Chills</label>
+    <label class="symptom-option"><input type="checkbox" value="vomiting"> Vomiting</label>
+    <label class="symptom-option"><input type="checkbox" value="nausea"> Nausea</label>
+    <label class="symptom-option"><input type="checkbox" value="diarrhea"> Diarrhea</label>
+    <label class="symptom-option"><input type="checkbox" value="stomach pain"> Stomach pain</label>
+    <label class="symptom-option"><input type="checkbox" value="itchy eyes"> Itchy eyes</label>
+    <label class="symptom-option"><input type="checkbox" value="chest pain"> Chest pain</label>
+    <label class="symptom-option"><input type="checkbox" value="difficulty breathing"> Difficulty breathing</label>
+    <label class="symptom-option"><input type="checkbox" value="fainting"> Fainting</label>
+    <label class="symptom-option"><input type="checkbox" value="confusion"> Confusion</label>
+    <label class="symptom-option"><input type="checkbox" value="severe bleeding"> Severe bleeding</label>
+
+  </div>
+
+  <label for="symptomDays">How long have you experienced these symptoms?</label>
+  <input type="number" id="symptomDays" min="0" max="365"
+    placeholder="Enter duration in days">
+
+  <label for="symptomSeverity">How severe are your symptoms?</label>
+  <select id="symptomSeverity">
+    <option value="">Select severity</option>
+    <option value="mild">Mild — manageable</option>
+    <option value="moderate">Moderate — affecting daily activities</option>
+    <option value="severe">Severe — difficult to tolerate</option>
+  </select>
+
+  <button onclick="assessSymptoms()">Assess My Symptoms</button>
+
+</div>
+
+
+  <div id="medicalResult" class="result" aria-live="polite">
+    Your medical assessment will appear here.
+  </div>
+
+  <p class="medical-disclaimer">
+    Educational assessment only. This tool cannot diagnose diseases
+    or replace a qualified healthcare professional.
+  </p>
+  
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Expert System:</strong>
+  An AI system that uses stored knowledge and rules to provide recommendations.</p>
+
+  <p><strong>Knowledge Base:</strong>
+  A collection of facts and information about a particular domain.</p>
+
+  <p><strong>Rule-Based System:</strong>
+  Uses IF–THEN rules to process information and produce results.</p>
+
+  <p><strong>Inference Engine:</strong>
+  Applies logical rules to available information to reach conclusions.</p>
+
+  <p><strong>Decision Support:</strong>
+  Helps users understand possible outcomes based on provided information.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The medical assistant evaluates selected symptoms and applies predefined rules to display possible conditions and guidance. It does not provide a medical diagnosis.</p>
+</div>
+
+</div>
+
+
+<section id="ml-playground">
+  <div class="container reveal">
+
+    <div class="section-heading">
+      <p class="eyebrow">EXPERIMENT 05 — MACHINE LEARNING</p>
+      <h2>Machine Learning <span class="gradient">Playground.</span></h2>
+      <p>
+        Create a small training dataset, train a machine learning model,
+        and test its predictions using the 1-Nearest Neighbor algorithm.
+      </p>
+    </div>
+
+    <div class="lab">
+      <h3>01. Build Your Training Dataset</h3>
+      <p>Enter a numerical value and assign it a category.</p>
+
+      <div class="lab-controls">
+        <label for="mlInput">Training value (0–100)</label>
+        <input type="number" id="mlInput" min="0" max="100"
+          placeholder="Example: 25">
+
+        <label for="mlLabel">Category</label>
+        <select id="mlLabel">
+          <option value="Low">Low</option>
+          <option value="High">High</option>
+        </select>
+
+        <button onclick="addMLExample()">Add Training Example</button>
+      </div>
+
+      <p id="mlDataset" class="result">Training examples: 0</p>
+      <div id="mlExamples" class="result"></div>
+    </div>
+
+    <div class="lab">
+      <h3>02. Train Your Model</h3>
+      <p>
+        The model learns from the examples you provide.
+        At least two training examples are required.
+      </p>
+
+      <div class="lab-controls">
+        <button onclick="trainMLModel()">Train Machine Learning Model</button>
+      </div>
+
+      <div id="mlTrainingResult" class="result">
+        Your model has not been trained yet.
+      </div>
+    </div>
+
+    <div class="lab">
+      <h3>03. Test Your Model</h3>
+      <p>Enter a new value and let the trained model predict its category.</p>
+
+      <div class="lab-controls">
+        <label for="mlTestInput">Test value (0–100)</label>
+        <input type="number" id="mlTestInput" min="0" max="100"
+          placeholder="Example: 40">
+
+        <button onclick="predictML()">Predict Category</button>
+      </div>
+
+      <div id="mlPrediction" class="result">
+        Your prediction will appear here.
+      </div>
+    </div>
+<div class="lab">
+  <h3>Understand the AI Concept</h3>
+
+  <h4>1. What is Machine Learning?</h4>
+  <p>
+    Machine Learning is a branch of AI that enables computers to learn
+    patterns from data and make predictions without being explicitly
+    programmed for every possible situation.
+  </p>
+
+  <h4>2. What is Supervised Learning?</h4>
+  <p>
+    Supervised learning uses labelled examples. Each training example
+    contains an input and its correct output. The model learns the
+    relationship between them.
+  </p>
+
+  <h4>3. How does 1-Nearest Neighbor work?</h4>
+  <p>
+    The 1-Nearest Neighbor algorithm compares a new input with all
+    training examples. It finds the example with the smallest distance
+    and assigns its category to the new input.
+  </p>
+
+  <h4>4. How does this experiment work?</h4>
+  <p>
+    You provide numerical values and assign each one a Low or High
+    label. The model stores these examples. When you enter a new value,
+    it finds the closest training example and predicts its category.
+  </p>
+
+  <h4>5. Important AI Limitation</h4>
+  <p>
+    This is a simplified educational model. Its prediction depends on
+    the examples you provide. It does not understand data like a human;
+    it uses distance calculations to make a classification.
+  </p>
+
+  <p class="result">
+    <strong>Key takeaway:</strong> Machine learning learns patterns
+    from examples and uses those patterns to make predictions about
+    unseen data.
+  </p>
+</div>
+  </div>
+</section>
+
+
+<section id="neural-playground" class="container reveal">
+
+  <p class="eyebrow">EXPERIMENT 06 — NEURAL NETWORKS</p>
+
+  <h2 class="section-title">
+    Inside a Neural<br>
+    <span class="gradient">Network.</span>
+  </h2>
+
+  <p class="section-intro">
+    Explore how an artificial neuron processes inputs, applies weights
+    and bias, and produces an output through an activation function.
+  </p>
+
+  <div class="medical-form">
+
+    <h3>01 — Configure Your Neuron</h3>
+
+    <label for="nnInput1">Input 1</label>
+    <input type="number" id="nnInput1" value="2" step="0.1">
+
+    <label for="nnWeight1">Weight 1</label>
+    <input type="number" id="nnWeight1" value="0.5" step="0.1">
+
+    <label for="nnInput2">Input 2</label>
+    <input type="number" id="nnInput2" value="3" step="0.1">
+
+    <label for="nnWeight2">Weight 2</label>
+    <input type="number" id="nnWeight2" value="0.8" step="0.1">
+
+    <label for="nnBias">Bias</label>
+    <input type="number" id="nnBias" value="0.2" step="0.1">
+
+    <label for="nnActivation">Activation Function</label>
+    <select id="nnActivation">
+      <option value="sigmoid">Sigmoid</option>
+      <option value="relu">ReLU</option>
+      <option value="tanh">Tanh</option>
+    </select>
+
+    <button onclick="runNeuron()">Run Neural Network</button>
+
+    <div id="nnResult" class="result" aria-live="polite">
+      Your neuron output will appear here.
+    </div>
+
+  </div>
+
+  <p class="medical-disclaimer">
+    Educational demonstration: this experiment simulates one artificial
+    neuron, not a complete trained neural network.
+  </p>
+
+<div class="concept-guide">
+  <h4>🧠 Understand the AI Concepts</h4>
+
+  <p><strong>Artificial Neural Network:</strong>
+  A computing model inspired by how biological neurons process information.</p>
+
+  <p><strong>Artificial Neuron:</strong>
+  A basic processing unit that receives inputs and produces an output.</p>
+
+  <p><strong>Weights:</strong>
+  Numerical values that determine the influence of each input.</p>
+
+  <p><strong>Bias:</strong>
+  An additional value that shifts the weighted sum.</p>
+
+  <p><strong>Weighted Sum:</strong>
+  The sum of inputs multiplied by their weights, plus the bias.</p>
+
+  <p><strong>Activation Function:</strong>
+  A function that transforms a neuron's weighted sum into its output. Examples include Sigmoid, ReLU and Tanh.</p>
+
+  <p><strong>In SYNAPTRIX:</strong>
+  The playground simulates one artificial neuron using two inputs, weights, bias and a selectable activation function.</p>
+</div>
+
+</section>
+
+<section id="evaluation" class="container reveal">
+  <div class="section-heading">
+    <p class="eyebrow">04 — CASPAM COMPETITION</p>
+    <h2>Project <span class="gradient">Evaluation Checklist.</span></h2>
+    <p>Track the main evaluation areas while reviewing and preparing the project.</p>
+  </div>
+  <div class="lab">
+    <h3>Competition preparation progress</h3>
+    <div class="progress"><div class="progress-bar" id="rubricProgress"></div></div>
+    <p id="rubricCount" class="result">0 of 12 criteria verified.</p>
+    <div style="overflow-x:auto">
+    <table class="rubric">
+      <thead><tr><th>Evaluation area</th><th>Weight</th><th>Verified</th></tr></thead>
+      <tbody id="rubricRows"></tbody>
+    </table>
+    </div>
+    <div class="lab-controls">
+      <button onclick="window.print()">Print / Save Checklist</button>
+      <button onclick="resetRubric()">Reset Checklist</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SYNAPTRIX</strong> — The Intelligence Revolution.<br>
+    Think. Learn. Evolve.<br>
+    <span>Interactive Artificial Intelligence Learning Platform</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* MOBILE NAVIGATION */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* SCROLL REVEAL */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* SEARCH ALGORITHM LAB */
+const walls = new Set([7,8,14,20,21,22,28]);
+const start = 0;
+const goal = 35;
+let visitedCells = [];
+let pathCells = [];
+
+function renderGrid(){
+  const grid = document.getElementById("searchGrid");
+  grid.innerHTML = "";
+
+  for(let i=0;i<36;i++){
+    const cell = document.createElement("div");
+    cell.className = "cell";
+
+    if(i===start) cell.textContent = "S";
+    else if(i===goal) cell.textContent = "G";
+    else if(walls.has(i)) {
+      cell.classList.add("wall");
+      cell.textContent = "■";
+    }
+    else if(pathCells.includes(i)) {
+      cell.classList.add("path");
+    }
+    else if(visitedCells.includes(i)) {
+      cell.classList.add("visited");
+    }
+
+    grid.appendChild(cell);
+  }
+}
+
+function neighbors(n){
+  const r=Math.floor(n/6), c=n%6;
+  const result=[];
+  [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([y,x])=>{
+    if(y>=0&&y<6&&x>=0&&x<6){
+      const id=y*6+x;
+      if(!walls.has(id)) result.push(id);
+    }
+  });
+  return result;
+}
+
+
+function runSearch(){
+  const type = document.getElementById("searchType").value;
+
+  let frontier = [{node:start, cost:0}];
+  let parent = new Map();
+  let costs = new Map([[start,0]]);
+  let seen = new Set();
+  let order = [];
+  let found = false;
+
+  // Manhattan distance heuristic
+  function heuristic(n){
+    const r = Math.floor(n/6), c = n%6;
+    const gr = Math.floor(goal/6), gc = goal%6;
+    return Math.abs(r-gr) + Math.abs(c-gc);
+  }
+
+  while(frontier.length){
+    let index = 0;
+
+    if(type === "dfs"){
+      index = frontier.length - 1;
+    }
+    else if(type === "ucs" || type === "greedy" || type === "astar"){
+      frontier.sort((a,b)=>{
+        if(type === "ucs") return a.cost-b.cost;
+        if(type === "greedy") return heuristic(a.node)-heuristic(b.node);
+        return (a.cost+heuristic(a.node))-(b.cost+heuristic(b.node));
+      });
+    }
+
+    const current = frontier.splice(index,1)[0];
+    const node = current.node;
+
+    if(seen.has(node)) continue;
+    seen.add(node);
+    order.push(node);
+
+    if(node === goal){
+      found = true;
+      break;
+    }
+
+    neighbors(node).forEach(next=>{
+      const newCost = current.cost + 1;
+
+      if(!costs.has(next) || newCost < costs.get(next)){
+        costs.set(next,newCost);
+        parent.set(next,node);
+        frontier.push({node:next,cost:newCost});
+      }
+    });
+  }
+
+  visitedCells = order;
+  pathCells = [];
+
+  if(found){
+    let node = goal;
+
+    while(node !== undefined){
+      pathCells.unshift(node);
+      node = parent.get(node);
+    }
+  }
+
+  renderGrid();
+
+  const names = {
+    bfs:"Breadth-First Search",
+    dfs:"Depth-First Search",
+    ucs:"Uniform Cost Search",
+    greedy:"Greedy Best-First Search",
+    astar:"A* Search"
+  };
+
+  document.getElementById("searchResult").textContent =
+    found
+    ? `${names[type]} found a path. Explored ${order.length} cells. Path length: ${pathCells.length-1} steps.`
+    : `${names[type]} could not find a path.`;
+}
+
+
+function resetSearch(){
+  visitedCells=[];
+  pathCells=[];
+  renderGrid();
+  document.getElementById("searchResult").textContent="Grid reset. Select an algorithm.";
+}
+
+renderGrid();
+
+/* BAYESIAN REASONING */
+
+function calculateBayes(){
+  const prior=Number(document.getElementById("prior").value);
+  const likelihood=Number(document.getElementById("likelihood").value);
+  const falseLikelihood=Number(document.getElementById("falseLikelihood").value);
+
+  if([prior,likelihood,falseLikelihood].some(v=>!Number.isFinite(v)||v<1||v>99)){
+    document.getElementById("bayesResult").textContent="Please enter values between 1 and 99.";
+    document.getElementById("bayesBar").style.width="0%";
+    document.getElementById("bayesPercentage").textContent="Please enter valid values.";
+    return;
+  }
+
+  const p=prior/100;
+  const l=likelihood/100;
+  const f=falseLikelihood/100;
+
+  const numerator=l*p;
+  const denominator=numerator+f*(1-p);
+  const posterior=numerator/denominator;
+  const percentage=(posterior*100).toFixed(2);
+
+  document.getElementById("bayesResult").textContent=
+    `Prior: ${prior}% | Posterior probability: ${percentage}%. The evidence has updated the initial belief.`;
+
+  document.getElementById("bayesBar").style.width=percentage+"%";
+  document.getElementById("bayesPercentage").textContent=
+    `Updated belief: ${percentage}%`;
+}
+
+
+/* TIC TAC TOE — MINIMAX */
+let board=Array(9).fill("");
+let gameOver=false;
+
+function renderGame(){
+  const container=document.getElementById("ticBoard");
+  container.innerHTML="";
+
+  board.forEach((value,index)=>{
+    const button=document.createElement("button");
+    button.textContent=value;
+    button.disabled=!!value||gameOver;
+    button.addEventListener("click",()=>playerMove(index));
+    container.appendChild(button);
+  });
+}
+
+function winner(b){
+  const lines=[
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+
+  for(const [a,c,d] of lines){
+    if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a];
+  }
+  return null;
+}
+
+
+function minimax(b,isMax,depth=0){
+  const result=winner(b);
+
+  if(result==="O") return 10-depth;
+  if(result==="X") return depth-10;
+  if(b.every(Boolean)) return 0;
+
+  if(isMax){
+    let best=-Infinity;
+
+    for(let i=0;i<9;i++){
+      if(!b[i]){
+        b[i]="O";
+        best=Math.max(best,minimax(b,false,depth+1));
+        b[i]="";
+      }
+    }
+
+    return best;
+  }else{
+    let best=Infinity;
+
+    for(let i=0;i<9;i++){
+      if(!b[i]){
+        b[i]="X";
+        best=Math.min(best,minimax(b,true,depth+1));
+        b[i]="";
+      }
+    }
+
+    return best;
+  }
+}
+
+function computerMove(){
+  let best=-Infinity;
+  let move=-1;
+
+  for(let i=0;i<9;i++){
+    if(!board[i]){
+      board[i]="O";
+      const score=minimax(board,false);
+      board[i]="";
+
+      if(score>best){
+        best=score;
+        move=i;
+      }
+    }
+  }
+
+  if(move!==-1) board[move]="O";
+}
+
+function checkGame(){
+  const result=winner(board);
+  if(result){
+    gameOver=true;
+    document.getElementById("gameResult").textContent=
+      result==="X"?"You win!":"The AI wins!";
+  }else if(board.every(Boolean)){
+    gameOver=true;
+    document.getElementById("gameResult").textContent="The game is a draw.";
+  }
+}
+
+function playerMove(index){
+  if(board[index]||gameOver) return;
+
+  board[index]="X";
+  checkGame();
+
+  if(!gameOver){
+    computerMove();
+    checkGame();
+  }
+
+  renderGame();
+}
+
+function resetGame(){
+  board=Array(9).fill("");
+  gameOver=false;
+  renderGame();
+  document.getElementById("gameResult").textContent="You play X. The computer plays O.";
+}
+
+renderGame();
+
+/* RULE-BASED INFERENCE */
+function runInference(){
+  const facts=new Set();
+
+  if(document.getElementById("rain").checked) facts.add("rain");
+  if(document.getElementById("cold").checked) facts.add("cold");
+
+  const rules=[
+    {conditions:["rain"],conclusion:"wet ground"},
+    {conditions:["wet ground","cold"],conclusion:"slippery conditions"}
+  ];
+
+  let changed=true;
+
+  while(changed){
+    changed=false;
+
+    rules.forEach(rule=>{
+      if(rule.conditions.every(f=>facts.has(f))&&!facts.has(rule.conclusion)){
+        facts.add(rule.conclusion);
+        changed=true;
+      }
+    });
+  }
+
+  document.getElementById("inferenceResult").textContent=
+    facts.size
+    ? "Derived knowledge: "+Array.from(facts).join(", ")+"."
+    : "No facts were provided. No conclusions can be derived.";
+}
+
+function assessSymptoms(){
+  const symptoms = Array.from(
+  document.querySelectorAll("#medicalSymptoms input:checked")
+).map(input => input.value).join(" ").toLowerCase();
+  const days = Number(document.getElementById("symptomDays").value);
+  const severity = document.getElementById("symptomSeverity").value;
+  const result = document.getElementById("medicalResult");
+
+  if(!symptoms.trim() || !Number.isFinite(days) || days < 0 ||
+     document.getElementById("symptomDays").value === "" || !severity){
+    result.textContent = "Please describe your symptoms, enter their duration, and select severity.";
+    return;
+  }
+
+  // Emergency warning signs: do not wait for the 7-day rule.
+  const emergencySymptoms = [
+    "chest pain", "difficulty breathing", "can't breathe",
+    "cannot breathe", "shortness of breath", "blue lips",
+    "fainting", "unconscious", "seizure", "stroke",
+    "face drooping", "weakness on one side",
+    "severe bleeding", "confusion", "sudden severe headache"
+  ];
+
+  const emergency = emergencySymptoms.some(s => symptoms.includes(s));
+
+  if(emergency){
+    result.innerHTML = `
+      <h3>URGENT MEDICAL WARNING</h3>
+      <p>Your description includes a potentially dangerous warning sign.</p>
+      <p><strong>Seek emergency medical care now.</strong>
+      Do not wait for symptoms to persist or for this tool to assess them further.</p>
+      <p>This system cannot determine the cause of these symptoms.</p>
+    `;
+    return;
+  }
+
+ let conditions = [];
+
+const has = (...items) => items.some(item => symptoms.includes(item));
+
+// Respiratory symptoms
+if(has("sore throat", "runny nose", "sneezing", "blocked nose") &&
+   has("cough", "fever", "body ache")){
+  conditions.push("Common cold or another respiratory infection may be possible");
+}else if(has("sore throat", "runny nose", "sneezing", "blocked nose")){
+  conditions.push("Common cold or mild upper respiratory infection may be possible");
+}
+
+// Allergy pattern
+if(has("itchy eyes", "sneezing", "runny nose")){
+  conditions.push("Possible allergic rhinitis (allergy)");
+}
+
+// Fever-related pattern
+if(has("fever") && has("body ache", "chills", "headache")){
+  conditions.push("A viral infection may be one possible explanation");
+}else if(has("fever")){
+  conditions.push("Fever can occur with several types of infections");
+}
+
+// Digestive symptoms
+if(has("vomiting", "nausea", "diarrhea", "stomach pain")){
+  conditions.push("A digestive problem or stomach infection may be possible");
+}
+
+// Individual symptoms
+if(has("headache") && !has("fever", "body ache", "chills")){
+  conditions.push("Headache, which can have several possible causes");
+}
+
+if(has("cough") && !has("sore throat", "runny nose", "fever")){
+  conditions.push("A cough-related respiratory condition may be possible");
+}
+
+if(has("stomach pain") && !has("vomiting", "nausea", "diarrhea")){
+  conditions.push("Digestive discomfort, which can have several causes");
+}
+  let message = `
+    <h3>Preliminary Symptom Assessment</h3>
+    <p><strong>Possible explanations (not a diagnosis):</strong></p>
+  `;
+
+  if(conditions.length){
+    message += "<ul>" + [...new Set(conditions)].map(c => `<li>${c}</li>`).join("") + "</ul>";
+  }else{
+    message += `
+  <h3>Further Assessment Needed</h3>
+  <p>Your selected symptoms do not match the common patterns in this educational system.</p>
+  <p>Please consult a healthcare professional for an accurate assessment, especially if symptoms are worsening.</p>
+`;
+  }
+
+  if(days > 7){
+    message += `
+      <h3>Medical Consultation Alert</h3>
+      <p>Your symptoms have lasted more than 7 days.
+      Please arrange a medical consultation.</p>
+    `;
+  }else{
+    message += `
+      <p>Monitor your symptoms. If they worsen, persist, or concern you,
+      contact a healthcare professional.</p>
+    `;
+  }
+
+  message += `
+    <p><strong>Recommended next steps:</strong></p>
+<ul>
+  ${symptoms.includes("fever") ? "<li>Monitor your temperature and drink fluids.</li>" : ""}
+  ${symptoms.includes("vomiting") || symptoms.includes("diarrhea") ? "<li>Take small, frequent sips of fluids to help prevent dehydration.</li>" : ""}
+  ${symptoms.includes("cough") || symptoms.includes("sore throat") ? "<li>Rest and monitor your breathing and throat symptoms.</li>" : ""}
+  ${symptoms.includes("headache") ? "<li>Rest in a comfortable environment and monitor whether the headache worsens.</li>" : ""}
+  ${symptoms.includes("itchy eyes") || symptoms.includes("sneezing") ? "<li>Try to avoid possible allergy triggers.</li>" : ""}
+  <li>Seek medical advice if symptoms worsen or concern you.</li>
+</ul>
+<p><strong>Reminder:</strong> This educational tool cannot diagnose or prescribe treatment.</p>
+  `;
+
+  result.innerHTML = message;
+}
+
+// MACHINE LEARNING PLAYGROUND
+
+let mlExamples = [];
+let mlTrained = false;
+
+function addMLExample(){
+  const inputField = document.getElementById("mlInput");
+  const input = Number(inputField.value);
+  const label = document.getElementById("mlLabel").value;
+
+  if(inputField.value === "" || input < 0 || input > 100){
+    alert("Please enter a value between 0 and 100.");
+    return;
+  }
+
+  mlExamples.push({input, label});
+
+  document.getElementById("mlDataset").textContent =
+    "Training examples: " + mlExamples.length;
+
+  document.getElementById("mlExamples").innerHTML =
+    mlExamples.map((item, index) =>
+      `<p>Example ${index + 1}: ${item.input} → ${item.label}</p>`
+    ).join("");
+
+  mlTrained = false;
+
+  document.getElementById("mlTrainingResult").textContent =
+    "New data added. Train the model again.";
+
+  inputField.value = "";
+}
+
+function trainMLModel(){
+  if(mlExamples.length < 2){
+    alert("Add at least two training examples first.");
+    return;
+  }
+
+  mlTrained = true;
+
+  document.getElementById("mlTrainingResult").innerHTML =
+    "<strong>Model trained successfully!</strong>" +
+    "<p>Training examples: " + mlExamples.length + "</p>" +
+    "<p>Learning method: 1-Nearest Neighbor</p>";
+}
+
+function predictML(){
+  const inputField = document.getElementById("mlTestInput");
+  const value = Number(inputField.value);
+
+  if(inputField.value === "" || value < 0 || value > 100){
+    alert("Enter a test value between 0 and 100.");
+    return;
+  }
+
+  if(!mlTrained){
+    alert("Please train the model first.");
+    return;
+  }
+
+  const nearest = mlExamples.reduce((best, item) =>
+    Math.abs(item.input - value) < Math.abs(best.input - value)
+      ? item : best
+  );
+
+  document.getElementById("mlPrediction").innerHTML =
+    "<strong>Predicted category: " + nearest.label + "</strong>" +
+    "<p>Test value: " + value + "</p>" +
+    "<p>Closest training example: " + nearest.input + "</p>";
+}
+
+// NEURAL NETWORK PLAYGROUND
+
+function runNeuron(){
+
+  const fields = ["nnInput1", "nnWeight1", "nnInput2", "nnWeight2", "nnBias"];
+
+  const values = fields.map(id =>
+    document.getElementById(id).value.trim()
+  );
+
+  if(values.some(value => value === "" || !Number.isFinite(Number(value)))){
+    alert("Please enter valid numbers in all fields.");
+    return;
+  }
+
+  const [x1, w1, x2, w2, bias] = values.map(Number);
+
+  const weightedSum = (x1 * w1) + (x2 * w2) + bias;
+
+  const activation = document.getElementById("nnActivation").value;
+
+  let output;
+
+  if(activation === "sigmoid"){
+    output = 1 / (1 + Math.exp(-weightedSum));
+  }
+  else if(activation === "relu"){
+    output = Math.max(0, weightedSum);
+  }
+  else {
+    output = Math.tanh(weightedSum);
+  }
+
+  document.getElementById("nnResult").innerHTML =
+    "<strong>Neuron calculation completed!</strong>" +
+    "<p>Weighted sum: " + weightedSum.toFixed(4) + "</p>" +
+    "<p>Activation function: " + activation.toUpperCase() + "</p>" +
+    "<p>Final neuron output: " + output.toFixed(4) + "</p>";
+}
+
+/* CASPAM CHECKLIST */
+const criteria=[
+  ["Course concepts",10],
+  ["Mathematical and logical foundations",10],
+  ["Knowledge representation and reasoning",10],
+  ["Search and optimization algorithms",10],
+  ["AI algorithm implementation",10],
+  ["Interactive AI laboratories",10],
+  ["Visualization and animation",10],
+  ["Experimentation and performance evaluation",10],
+  ["Real-world intelligent applications",5],
+  ["Website design and user experience",5],
+  ["Originality and innovation",5],
+  ["Documentation and presentation",5]
+];
+
+function buildRubric(){
+  const body=document.getElementById("rubricRows");
+  body.innerHTML="";
+
+  criteria.forEach(([name,weight],i)=>{
+    const row=document.createElement("tr");
+    row.innerHTML=`
+      <td>${name}</td>
+      <td>${weight}%</td>
+      <td><input type="checkbox" aria-label="Verify ${name}" data-index="${i}"></td>
+    `;
+    body.appendChild(row);
+  });
+
+  body.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("change",updateRubric);
+  });
+
+  updateRubric();
+}
+
+function updateRubric(){
+  const boxes=[...document.querySelectorAll("#rubricRows input")];
+  const checked=boxes.filter(b=>b.checked).length;
+  const percentage=(checked/criteria.length)*100;
+
+  document.getElementById("rubricProgress").style.width=percentage+"%";
+  document.getElementById("rubricCount").textContent=
+    `${checked} of ${criteria.length} criteria verified (${percentage.toFixed(0)}%).`;
+
+  try{
+    localStorage.setItem("synaptrix-rubric",JSON.stringify(boxes.map(b=>b.checked)));
+  }catch(e){}
+}
+
+function resetRubric(){
+  document.querySelectorAll("#rubricRows input").forEach(b=>b.checked=false);
+  updateRubric();
+}
+
+buildRubric();
+
+try{
+  const saved=JSON.parse(localStorage.getItem("synaptrix-rubric")||"null");
+  if(Array.isArray(saved)){
+    document.querySelectorAll("#rubricRows input").forEach((b,i)=>{
+      b.checked=!!saved[i];
+    });
+    updateRubric();
+  }
+}catch(e){}
+</script>
+
+<style>
+#performance-lab {
+  --pl-bg: #0c1424;
+  --pl-card: #111e32;
+  --pl-line: rgba(148,163,184,.18);
+  margin: 65px auto;
+  padding: 35px 22px;
+  max-width: 1150px;
+  color: #edf4ff;
+  font-family: inherit;
+}
+#performance-lab * { box-sizing: border-box; }
+#performance-lab .pl-heading { text-align:center; margin-bottom:28px; }
+#performance-lab .pl-heading small {
+  color:#67e8f9; letter-spacing:3px; font-weight:700;
+}
+#performance-lab .pl-heading h2 {
+  font-size:clamp(27px,4vw,42px); margin:12px 0;
+}
+#performance-lab .pl-heading p {
+  color:#aab9d0; max-width:720px; margin:auto; line-height:1.7;
+}
+#performance-lab .pl-panel {
+  background:var(--pl-bg); border:1px solid var(--pl-line);
+  border-radius:18px; padding:22px; margin-top:22px;
+}
+#performance-lab .pl-toolbar {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:12px; margin:20px 0;
+}
+#performance-lab button {
+  border:1px solid rgba(103,232,249,.4);
+  background:#132c43; color:#eafaff;
+  padding:12px 20px; border-radius:10px;
+  font-weight:700; cursor:pointer;
+}
+#performance-lab button:hover { background:#174b61; }
+#performance-lab .pl-grid {
+  display:grid; grid-template-columns:repeat(15,minmax(0,1fr));
+  gap:4px; max-width:650px; margin:20px auto;
+}
+#performance-lab .pl-cell {
+  aspect-ratio:1; border-radius:4px;
+  background:#26364d; display:grid; place-items:center;
+  font-size:clamp(8px,1.5vw,13px); font-weight:800;
+  color:#dbeafe;
+}
+#performance-lab .pl-wall { background:#070b14; }
+#performance-lab .pl-weight { background:#765b29; color:#fff1bd; }
+#performance-lab .pl-start { background:#087e68; color:white; }
+#performance-lab .pl-end { background:#a52b58; color:white; }
+#performance-lab .pl-explored { background:#285a82; }
+#performance-lab .pl-path { background:#16a6a0; color:white; }
+#performance-lab .pl-legend {
+  display:flex; justify-content:center; flex-wrap:wrap;
+  gap:15px; color:#b8c5d9; font-size:12px;
+}
+#performance-lab .pl-dot {
+  display:inline-block; width:10px; height:10px;
+  border-radius:3px; margin-right:5px;
+}
+#performance-lab .pl-results {
+  width:100%; border-collapse:collapse; margin-top:15px;
+  font-size:14px;
+}
+#performance-lab .pl-results th,
+#performance-lab .pl-results td {
+  padding:13px 9px; text-align:center;
+  border-bottom:1px solid var(--pl-line);
+}
+#performance-lab .pl-results th { color:#67e8f9; }
+#performance-lab .pl-results td { color:#dbeafe; }
+#performance-lab .pl-explanation {
+  color:#b8c5d9; line-height:1.7; margin-top:18px;
+}
+#performance-lab .pl-explanation strong { color:#67e8f9; }
+#performance-lab .pl-status {
+  text-align:center; color:#67e8f9; min-height:24px;
+  margin-top:12px; font-size:13px;
+}
+@media(max-width:600px) {
+  #performance-lab { padding:25px 10px; }
+  #performance-lab .pl-panel { padding:13px 8px; }
+  #performance-lab .pl-grid { gap:2px; }
+  #performance-lab .pl-results { font-size:11px; }
+  #performance-lab .pl-results th,
+  #performance-lab .pl-results td { padding:9px 3px; }
+}
+</style>
+
+<section id="performance-lab">
+  <div class="pl-heading">
+    <small>ADVANCED AI EXPERIMENT · 01</small>
+    <h2>Search Algorithm Performance Lab</h2>
+    <p>
+      Investigate how intelligent agents navigate a complex environment.
+      Compare four search strategies through exploration, path quality,
+      computational cost and execution time.
+    </p>
+  </div>
+
+  <div class="pl-panel">
+    <h3>Environment Simulator</h3>
+    <p class="pl-explanation">
+      <strong>Green:</strong> Start location.
+      <strong>Pink:</strong> Goal.
+      <strong>Dark:</strong> Obstacle.
+      <strong>Brown:</strong> Higher traversal cost.
+    </p>
+
+    <div class="pl-grid" id="plGrid"></div>
+
+    <div class="pl-legend">
+      <span><i class="pl-dot" style="background:#087e68"></i>Start</span>
+      <span><i class="pl-dot" style="background:#a52b58"></i>Goal</span>
+      <span><i class="pl-dot" style="background:#070b14"></i>Wall</span>
+      <span><i class="pl-dot" style="background:#765b29"></i>Weighted terrain</span>
+      <span><i class="pl-dot" style="background:#285a82"></i>Explored</span>
+      <span><i class="pl-dot" style="background:#16a6a0"></i>Final path</span>
+    </div>
+
+    
+<div class="pl-toolbar">
+  <select id="plAlgorithm" style="padding:12px 16px;border-radius:10px;background:#132c43;color:#eafaff;border:1px solid #67e8f9;font-weight:700;">
+    <option value="BFS">Breadth-First Search (BFS)</option>
+    <option value="DFS">Depth-First Search (DFS)</option>
+    <option value="UCS">Uniform Cost Search (UCS)</option>
+    <option value="A*">A* Search</option>
+  </select>
+
+  <button id="plRunSingle">Run Selected Algorithm</button>
+  <button id="plRun">Run All Experiments</button>
+  <button id="plReset">Reset Environment</button>
+</div>
+
+    <div class="pl-status" id="plStatus">Ready to run experiments.</div>
+  </div>
+
+  <div class="pl-panel">
+    <h3>Experimental Results</h3>
+    <div style="overflow-x:auto">
+      <table class="pl-results">
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Nodes Explored</th>
+            <th>Path Steps</th>
+            <th>Total Cost</th>
+            <th>Time (ms)</th>
+          </tr>
+        </thead>
+        <tbody id="plResults">
+          <tr><td colspan="5">Run the experiments to see results.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pl-explanation" id="plAnalysis">
+      The experiment will compare uninformed and informed search methods.
+    </p>
+  </div>
+
+  <div class="pl-panel">
+    <h3>AI Concepts Demonstrated</h3>
+    <div class="pl-explanation">
+      <p><strong>1. Breadth-First Search:</strong> Explores nodes level by level and finds a minimum-step path when all moves have equal cost.</p>
+      <p><strong>2. Depth-First Search:</strong> Explores one branch deeply before backtracking. It does not guarantee the shortest path.</p>
+      <p><strong>3. Uniform Cost Search:</strong> Expands the lowest accumulated-cost node and finds a least-cost path with non-negative costs.</p>
+      <p><strong>4. A* Search:</strong> Combines actual path cost with a heuristic estimate to guide the search toward the goal.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById("performance-lab");
+  if (!root) return;
+
+  const map = [
+    "S..#..2........",
+    "...#..##..3....",
+    "......#........",
+    ".##...#..##....",
+    "...#..2........",
+    "...#..###......",
+    "......#........",
+    "..##.....3.....",
+    "..............E"
+  ];
+
+  const rows = map.length;
+  const cols = map[0].length;
+  const start = 0;
+  const goal = rows * cols - 1;
+  const grid = root.querySelector("#plGrid");
+  const results = root.querySelector("#plResults");
+  const status = root.querySelector("#plStatus");
+  const analysis = root.querySelector("#plAnalysis");
+
+  const neighbors = id => {
+    const r = Math.floor(id / cols);
+    const c = id % cols;
+    return [
+      [r-1,c],[r,c+1],[r+1,c],[r,c-1]
+    ]
+    .filter(([y,x]) => y>=0 && y<rows && x>=0 && x<cols)
+    .map(([y,x]) => y*cols+x)
+    .filter(n => map[Math.floor(n/cols)][n%cols] !== "#");
+  };
+
+  const cost = id => {
+    const value = map[Math.floor(id/cols)][id%cols];
+    return value >= "1" && value <= "9" ? Number(value) : 1;
+  };
+
+  function draw(explored = [], path = []) {
+    grid.innerHTML = "";
+    const exploredSet = new Set(explored);
+    const pathSet = new Set(path);
+
+    for (let id=0; id<rows*cols; id++) {
+      const r = Math.floor(id/cols);
+      const c = id%cols;
+      const value = map[r][c];
+      const cell = document.createElement("div");
+      cell.className = "pl-cell";
+
+      if (value === "#") cell.classList.add("pl-wall");
+      else if (id === start) {
+        cell.classList.add("pl-start");
+        cell.textContent = "S";
+      } else if (id === goal) {
+        cell.classList.add("pl-end");
+        cell.textContent = "G";
+      } else if (pathSet.has(id)) {
+        cell.classList.add("pl-path");
+      } else if (exploredSet.has(id)) {
+        cell.classList.add("pl-explored");
+      } else if (value >= "1" && value <= "9") {
+        cell.classList.add("pl-weight");
+        cell.textContent = value;
+      }
+
+      grid.appendChild(cell);
+    }
+  }
+
+  function reconstruct(parent, target) {
+    if (target !== start && parent[target] === -1) return [];
+    const path = [];
+    let current = target;
+    while (current !== -1) {
+      path.unshift(current);
+      if (current === start) break;
+      current = parent[current];
+    }
+    return path[0] === start ? path : [];
+  }
+
+  function search(type) {
+    const began = performance.now();
+    const parent = Array(rows*cols).fill(-1);
+    const distance = Array(rows*cols).fill(Infinity);
+    const explored = [];
+    const visited = new Set();
+    distance[start] = 0;
+    let found = false;
+
+    if (type === "BFS" || type === "DFS") {
+      const list = [start];
+      visited.add(start);
+
+      while (list.length) {
+        const current = type === "BFS" ? list.shift() : list.pop();
+        explored.push(current);
+
+        if (current === goal) {
+          found = true;
+          break;
+        }
+
+        let next = neighbors(current);
+        if (type === "DFS") next = next.reverse();
+
+        for (const n of next) {
+          if (visited.has(n)) continue;
+          visited.add(n);
+          parent[n] = current;
+          distance[n] = distance[current] + cost(n);
+          list.push(n);
+        }
+      }
+    } else {
+      const heuristic = id =>
+        Math.abs(Math.floor(id/cols)-Math.floor(goal/cols)) +
+        Math.abs(id%cols-goal%cols);
+
+      const open = [{id:start, priority:type==="A*" ? heuristic(start) : 0}];
+
+      while (open.length) {
+        open.sort((a,b) => a.priority-b.priority);
+        const current = open.shift().id;
+        if (visited.has(current)) continue;
+        visited.add(current);
+        explored.push(current);
+
+        if (current === goal) {
+          found = true;
+          break;
+        }
+
+        for (const n of neighbors(current)) {
+          const newCost = distance[current] + cost(n);
+          if (newCost < distance[n]) {
+            distance[n] = newCost;
+            parent[n] = current;
+            const priority = newCost +
+              (type==="A*" ? heuristic(n) : 0);
+            open.push({id:n, priority});
+          }
+        }
+      }
+    }
+
+    const ended = performance.now();
+    const path = found ? reconstruct(parent,goal) : [];
+    const totalCost = path.length
+      ? path.slice(1).reduce((sum,id)=>sum+cost(id),0)
+      : null;
+
+    return {
+      name:type,
+      explored:explored.length,
+      path,
+      steps:path.length ? path.length-1 : null,
+      cost:totalCost,
+      time:(ended-began).toFixed(3),
+      exploredNodes:explored
+    };
+  }
+
+  function runExperiments() {
+    status.textContent = "Running four search experiments...";
+    const names = ["BFS","DFS","UCS","A*"];
+    const data = names.map(search);
+
+    results.innerHTML = data.map(item => `
+      <tr>
+        <td><strong>${item.name}</strong></td>
+        <td>${item.explored}</td>
+        <td>${item.steps ?? "No path"}</td>
+        <td>${item.cost ?? "—"}</td>
+        <td>${item.time}</td>
+      </tr>
+    `).join("");
+
+    const successful = data.filter(x=>x.path.length);
+    const best = successful.reduce((a,b)=>b.cost<a.cost?b:a);
+
+    analysis.innerHTML =
+      `<strong>Experiment interpretation:</strong> ` +
+      `${best.name} produced the lowest traversal cost (${best.cost}) ` +
+      `in this environment. BFS prioritizes minimum steps, while UCS ` +
+      `and A* account for terrain costs. DFS explores a depth-first route ` +
+      `and is not guaranteed to be optimal. Execution times are measured ` +
+      `in the browser and can vary between runs.`;
+
+    const selected = data.find(x=>x.name==="A*") || data[0];
+    draw(selected.exploredNodes, selected.path);
+    status.textContent =
+      "Experiments complete. The grid displays the A* exploration and path.";
+  }
+function runSingle() {
+  const selected = root.querySelector("#plAlgorithm").value;
+  const item = search(selected);
+
+  results.innerHTML = `
+    <tr>
+      <td><strong>${item.name}</strong></td>
+      <td>${item.explored}</td>
+      <td>${item.steps ?? "No path"}</td>
+      <td>${item.cost ?? "—"}</td>
+      <td>${item.time}</td>
+    </tr>
+  `;
+
+  draw(item.exploredNodes, item.path);
+
+  analysis.innerHTML =
+    `<strong>${item.name} experiment:</strong> ` +
+    `Explored ${item.explored} nodes, found a path of ` +
+    `${item.steps ?? "no"} steps, and recorded a total cost of ` +
+    `${item.cost ?? "—"}. Execution time: ${item.time} ms.`;
+
+  status.textContent = selected + " experiment completed.";
+}
+
+root.querySelector("#plRunSingle")
+  .addEventListener("click", runSingle);
+  root.querySelector("#plRun").addEventListener("click",runExperiments);
+
+  root.querySelector("#plReset").addEventListener("click",()=>{
+    draw();
+    results.innerHTML =
+      '<tr><td colspan="5">Run the experiments to see results.</td></tr>';
+    analysis.textContent =
+      "The experiment will compare uninformed and informed search methods.";
+    status.textContent = "Environment reset. Ready for a new experiment.";
+  });
+
+  draw();
+})();
+</script>
+
+</body>
+</html>
